@@ -1,5 +1,11 @@
 import * as vscode from "vscode";
-import { getDataPartTextValue, getTextPartValue, type LegacyPart } from "./message-parts";
+import {
+  getDataPartTextValue,
+  getTextPartValue,
+  getToolCallInfo,
+  getToolResultEntries,
+  type LegacyPart,
+} from "./message-parts";
 
 /**
  * CJK and full-width characters.  Modern tokenizers typically encode these at
@@ -32,6 +38,19 @@ export function estimateTokens(text: string, modelId?: string): number {
   return cjkCount + Math.ceil(otherCount / 2);
 }
 
+/**
+ * Serialize tool-call arguments for token estimation. Unserializable
+ * (e.g. circular) inputs fall back to String() so estimation never throws.
+ */
+function stringifyToolArguments(args: Record<string, unknown> | undefined): string {
+  if (args === undefined) return "";
+  try {
+    return JSON.stringify(args) ?? "";
+  } catch {
+    return String(args);
+  }
+}
+
 export function estimateMessagesTokens(
   messages: readonly { content: (vscode.LanguageModelInputPart | LegacyPart)[] }[],
   modelId?: string,
@@ -40,10 +59,38 @@ export function estimateMessagesTokens(
   void modelId;
 
   for (const message of messages) {
+    // Tool results are resolved from the whole parts array by the helper,
+    // so resolve them once per message instead of once per part.
+    const toolResultEntries = getToolResultEntries(
+      message.content as Array<vscode.LanguageModelInputPart | LegacyPart>,
+    );
+    const countedToolResultIds = new Set<string>();
+
     for (const part of message.content) {
       const textValue = getTextPartValue(part) ?? getDataPartTextValue(part);
       if (textValue !== undefined) {
         total += estimateTokens(textValue);
+        continue;
+      }
+
+      // Tool calls and tool results carry no plain text value, so without
+      // the branches below they counted as zero tokens. Tool-heavy
+      // conversations (large file reads, command output) therefore slipped
+      // past the provider's context-window check and only failed at the API.
+      const toolCall = getToolCallInfo(part);
+      if (toolCall) {
+        total += estimateTokens(toolCall.name ?? "");
+        total += estimateTokens(stringifyToolArguments(toolCall.args));
+        continue;
+      }
+
+      const callId = (part as LegacyPart).callId;
+      if (typeof callId === "string" && !countedToolResultIds.has(callId)) {
+        const entry = toolResultEntries.find((e) => e.callId === callId);
+        if (entry) {
+          countedToolResultIds.add(callId);
+          total += estimateTokens(entry.content);
+        }
       }
     }
   }

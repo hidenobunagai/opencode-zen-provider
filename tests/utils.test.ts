@@ -80,6 +80,55 @@ describe("estimateMessagesTokens", () => {
       estimateTokens("Hello") + estimateTokens("world"),
     );
   });
+
+  it("counts tool call name and arguments", () => {
+    const args = { city: "Tokyo" };
+    const messages = [
+      {
+        content: [new vscode.LanguageModelToolCallPart("call_1", "get_weather", args)],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("get_weather") + estimateTokens(JSON.stringify(args)),
+    );
+    expect(estimateMessagesTokens(messages as any)).toBeGreaterThan(0);
+  });
+
+  it("counts tool result content instead of treating it as zero tokens", () => {
+    const resultText = "a".repeat(100);
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart(resultText),
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(estimateTokens(resultText));
+  });
+
+  it("adds text, tool call and tool result parts without double counting", () => {
+    const args = { path: "/tmp/file.txt" };
+    const resultText = "file contents here";
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelTextPart("Hello"),
+          new vscode.LanguageModelToolCallPart("call_1", "read_file", args),
+          new vscode.LanguageModelToolResultPart("call_1", [
+            new vscode.LanguageModelTextPart(resultText),
+          ]),
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("Hello") +
+        estimateTokens("read_file") +
+        estimateTokens(JSON.stringify(args)) +
+        estimateTokens(resultText),
+    );
+  });
 });
 
 describe("convertTools", () => {

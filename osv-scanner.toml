@@ -24,3 +24,11 @@ reason = "Dev-only: minimatch 10.2.6 (eslint, @vscode/vsce, typescript-eslint) a
 [[IgnoredVulns]]
 id = "GHSA-fc5q-39xc-vjpf"
 reason = "Dev-only: picomatch 2.3.2 (via micromatch 4.0.8 / jest-util) and 4.0.5 (via tinyglobby) are test and tooling dependencies, not shipped in the extension; no fixed version published (ReDoS)"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "Dev-only: glob 13.0.6 comes from @vscode/vsce (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in glob 14.0.6, outside the ^13 range vsce declares"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "Dev-only: minimatch 10.2.6 (eslint, @vscode/vsce, typescript-eslint) is lint and packaging tooling, not shipped in the extension; the fix exists only in minimatch 11.0.8, a major its dependents do not accept"
