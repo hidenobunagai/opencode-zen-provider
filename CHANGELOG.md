@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.79] - 2026-12-02
+
+### Fixed
+
+- **`Retry-After` headers in HTTP-date form are now honored.** `getRetryAfterMs` previously parsed only the delta-seconds form of the `Retry-After` response header, so an HTTP-date value (RFC 9110 section 10.2.3), which gateways and CDNs in front of the Zen API may send, was ignored and retries fell back to exponential backoff instead of the server-requested delay. Both forms are now honored: a date is converted to the delay from now, and a past date or an unparseable value yields no delay, so the caller still falls back to backoff rather than retrying immediately.
+
 ## [0.1.78] - 2026-12-02
 
 ### Fixed

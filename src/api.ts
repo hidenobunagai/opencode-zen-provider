@@ -20,14 +20,30 @@ function isRetryableHttpError(status: number): boolean {
 }
 
 /**
- * Read Retry-After header value (seconds) if present.
+ * Read the Retry-After header as a delay in milliseconds, if present.
+ *
+ * RFC 9110 section 10.2.3 allows two forms: delta-seconds
+ * (`Retry-After: 120`) and an HTTP-date
+ * (`Retry-After: Wed, 21 Oct 2015 07:28:00 GMT`). Gateways and CDNs in
+ * front of the Zen API may send either form, so both are honored: a date
+ * is converted to the delay from now, while a date in the past (or an
+ * unparseable value) yields undefined so the caller falls back to
+ * exponential backoff instead of retrying immediately.
  */
-function getRetryAfterMs(response: Response): number | undefined {
+function getRetryAfterMs(response: Response, nowMs: number = Date.now()): number | undefined {
   const raw = response.headers.get("retry-after");
   if (!raw) return undefined;
-  const seconds = Number.parseInt(raw, 10);
-  if (Number.isFinite(seconds) && seconds > 0) {
-    return seconds * 1000;
+  const trimmed = raw.trim();
+  if (/^\d+$/.test(trimmed)) {
+    const seconds = Number.parseInt(trimmed, 10);
+    return seconds > 0 ? seconds * 1000 : undefined;
+  }
+  const dateMs = Date.parse(trimmed);
+  if (Number.isFinite(dateMs)) {
+    const delayMs = dateMs - nowMs;
+    if (delayMs > 0) {
+      return delayMs;
+    }
   }
   return undefined;
 }
