@@ -19,7 +19,7 @@ import {
   THINKING_MODELS,
 } from "./constants";
 import { REASONING_EFFORT_ORDER, type ReasoningEffort } from "./model-catalog";
-import { extractImageData, getTextPartValue, type LegacyPart } from "./message-parts";
+import { extractImageData, getTextPartValue } from "./message-parts";
 import { NO_TOOL_MODEL_IDS, ZEN_MODEL_CATALOG, type ZenModelInfo } from "./model-catalog";
 import { ZenMcpClient } from "./mcp";
 import { debugLog } from "./output-channel";
@@ -491,15 +491,11 @@ export class ZenChatModelProvider implements LanguageModelChatProvider {
     if (typeof text === "string") {
       return Promise.resolve(estimateTokens(text));
     }
-    const textParts: string[] = [];
-    for (const part of text.content) {
-      const textValue = getTextPartValue(part as vscode.LanguageModelInputPart | LegacyPart);
-      if (textValue !== undefined) textParts.push(textValue);
-    }
-    if (textParts.length === 0) {
-      return Promise.resolve(2 * text.content.length);
-    }
-    return Promise.resolve(estimateTokens(textParts.join(" ")));
+    // Delegate to the shared estimator so tool calls and tool results are
+    // counted the same way as in the context-window check; the previous
+    // text-only count (with a 2-per-part fallback) undercounted them to
+    // near zero.
+    return Promise.resolve(estimateMessagesTokens([text] as never, _model.id));
   }
 
   private async ensureApiKey(options: unknown, silent: boolean): Promise<string | undefined> {

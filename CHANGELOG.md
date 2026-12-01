@@ -1,9 +1,18 @@
 # Change Log
+
+## [0.1.78] - 2026-12-02
+
+### Fixed
+
+- **CI OSV scan failures for newly disclosed dependency vulnerabilities are fixed.** `cross-spawn` is overridden to `^7.1.0` (resolved 7.1.2, fixing GHSA-ghv9-86vm-4v8m; `cross-spawn` is added to the bunfig minimum-release-age excludes like the other security-pinned packages), and the new `glob` advisory GHSA-qxr8-q827-836c is ignored with the same dev-only reasoning as the earlier glob advisory: glob 13.0.6 comes only from the vsce packaging tool, the extension ships no runtime dependencies, and the fix exists only in glob 14, outside the `^13` range vsce declares. The new `minimatch` advisory GHSA-c859-jr93-m5j4 is likewise ignored as dev-only (minimatch 10.2.6 comes from eslint, @vscode/vsce and typescript-eslint; the fix exists only in minimatch 11.0.8, a major its dependents do not accept).
+- **Token estimation now counts tool calls and tool results.** `estimateMessagesTokens` previously counted only plain text and text data parts, so a tool call (name and arguments) and a tool result (often the largest part of a conversation, e.g. file reads and command output) contributed zero tokens. Tool-heavy conversations therefore passed the provider's context-window check with a large undercount and only failed at the API with a token-limit error. The estimator now counts the tool name plus its JSON-serialized arguments and each tool result's content (resolved once per callId, without double counting), and `provideTokenCount` delegates to the same estimator instead of its text-only count with a 2-per-part fallback.
+
 ## [0.1.77] - 2026-12-02
 
 ### Removed
 
 - **`beam-free` and `kimi-k2.7-code` are retired because Zen stopped serving them.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-02 returned 108 ids and neither was among them (81 pickable models now), so their catalog entries, their `docs/models.md` rows, the `kimi-k2.7-code` ladder in `docs/effort-decisions.json`, and their README mentions are removed, and the README model count drops to 81. Pi's `pi-ai@1.7.0` `opencode` catalog had no other differences.
+
 ## [0.1.76] - 2026-11-27
 
 ### Added
@@ -14,27 +23,32 @@
 ### Removed
 
 - **`tidepool-alpha-free` is retired because Zen stopped serving it.** Three consecutive reads of `GET /zen/v1/models` on 2026-11-27 returned 110 ids and none of them was `tidepool-alpha-free`, so its catalog entry, its `docs/models.md` row, its `docs/effort-decisions.json` ladder, and its README mention are removed (the README model count stays at 83: one added, one retired). Pi's `pi-ai@1.6.1` `opencode` catalog had no other differences.
+
 ## [0.1.75] - 2026-11-26
 
 ### Changed
 
 - **`claude-sonnet-4-6` max output increases from 64,000 to 128,000 tokens.** Pi's `pi-ai@1.6.1` `opencode` catalog updated `claude-sonnet-4-6`'s `maxOutput` to `128000` (with no other catalog differences and no new or retired models in `GET /zen/v1/models`). `src/model-catalog.ts` and `docs/models.md` are updated to match.
+
 ## [0.1.74] - 2026-11-25
 
 ### Added
 
 - **`kimi-k3.1-pro` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-11-25 lists it, while Pi's `pi-ai@1.6.0` `opencode` catalog does not know it yet (and had no other differences), so its metadata comes from models.dev's `opencode` provider: Kimi K3.1 Pro (Moonshot's multimodal model for coding, 3D creation and financial research) runs on OpenAI-compatible chat completions with a 1,048,576-token context, 1,048,576 max output, images and tool calling. Moonshot fixes `temperature=1.0` for it, so the entry carries `fixedTemperature: 1` like `kimi-k3`. The catalog entry, its row in `docs/models.md`, and the README Kimi family line are updated, and the README model count rises to 83.
 - **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `kimi-k3.1-pro` gets `low,high,max`: Moonshot's Reasoning Effort guide says it always reasons and accepts top-level `reasoning_effort` of `low`, `high` or `max` (default `max`), and models.dev publishes the same values. The ladder is not measured against the Zen gateway: a free-tier probe from the sync host is refused with `FreeUsageLimitError`.
+
 ## [0.1.73] - 2026-11-23
 
 ### Removed
 
 - **`longcat-2.5-free` is retired because Zen stopped serving it.** Three consecutive reads of `GET /zen/v1/models` on 2026-11-23 returned 105 ids and none of them was `longcat-2.5-free` (82 pickable models now), so its catalog entry, its `docs/models.md` row, its `docs/effort-decisions.json` ladder, and its README mentions are removed, and the README model count drops to 82. Pi's `pi-ai@1.6.0` `opencode` catalog had no other differences.
+
 ## [0.1.72] - 2026-11-21
 
 ### Changed
 
 - **`kimi-k3` max output increases from 131,072 to 1,048,576 tokens.** Pi's `pi-ai@1.6.0` `opencode` catalog updated `kimi-k3`'s `maxOutput` to `1048576` (with no other catalog differences and no new or retired models in `GET /zen/v1/models`). `src/model-catalog.ts` and `docs/models.md` are updated to match.
+
 ## [0.1.71] - 2026-11-20
 
 ### Added
@@ -45,6 +59,7 @@
 ### Removed
 
 - **`glm-5`, `glm-5.1`, `glm-5.2`, `kimi-k2.5`, `kimi-k2.6` and `inkling-2-small-free` are retired because Zen stopped serving them.** None of them appears in `GET /zen/v1/models` on 2026-11-20, so their catalog entries, their `docs/models.md` rows, their README mentions, and their effort decisions are removed, and the README model count drops to 83. The GLM line is now 5.3 and 5.3 Flash, and Kimi is K2.7 Code and K3. A catalog test that used `glm-5.2` as a sample served id now uses `glm-5.3`.
+
 ## [0.1.70] - 2026-11-19
 
 ### Removed
@@ -54,6 +69,7 @@
 ### Changed
 
 - **The OSV supply-chain scan ignores the picomatch ReDoS advisory GHSA-fc5q-39xc-vjpf.** picomatch reaches this repo only through dev and test tooling (micromatch, jest-util, tinyglobby) and is not shipped in the extension, and no fixed version is published yet, so the advisory no longer fails CI.
+
 ## [0.1.69] - 2026-11-18
 
 ### Added
@@ -64,6 +80,7 @@
 ### Removed
 
 - **`minimax-m3.1-flash-free` is retired because Zen stopped serving it.** It no longer appears in `GET /zen/v1/models` (models.dev now marks it deprecated), so its catalog entry, its `docs/models.md` row, its README free-tier mention, and its effort decision are removed.
+
 ## [0.1.68] - 2026-11-17
 
 ### Added
@@ -74,12 +91,14 @@
 ### Fixed
 
 - **Retry waits can now be cancelled, and long `Retry-After` values are no longer waited out.** Cancelling a request in Copilot Chat during a 429/5xx backoff now stops the wait at once, so the request no longer keeps sleeping before it fails. If the server asks for a `Retry-After` longer than 60 seconds, the extension now returns that response right away and does not block the chat for the full delay.
+
 ## [0.1.67] - 2026-11-13
 
 ### Added
 
 - **`gemini-4-hydrogen` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-11-13 lists it (86 pickable models in total). Pi's `opencode` catalog had no other differences. Gemini 4 Hydrogen, Google's new Gemini 4 model for everyday coding and agentic work, is not in Pi yet, so its metadata comes from models.dev's `opencode` provider: the gateway's Google route, 1,048,576-token context, 65,536 max output, images and tool calling. The catalog entry, its row in `docs/models.md`, and the README model count and Gemini family line are updated to match.
 - **Its thinking ladder is recorded in `docs/effort-decisions.json`.** Gemini 4 Hydrogen gets `low,medium,high,xhigh`: Google's thinking docs say `thinkingLevel` is required for Gemini 4 and that `gemini-4-hydrogen` supports low, medium, high (the default) and the new xhigh, with `minimal` unsupported and thinking always on. models.dev publishes the same ladder for the gateway. It is not measured, because the paid model needs gateway credit.
+
 ## [0.1.66] - 2026-11-11
 
 ### Added
@@ -90,12 +109,14 @@
 ### Removed
 
 - **`crouton-alpha-free` is retired because Zen stopped serving it.** The stealth model added in 0.1.63 no longer appears in `GET /zen/v1/models`, so its catalog entry, its `docs/models.md` row, its README free-tier mention, and its effort decision are removed.
+
 ## [0.1.65] - 2026-11-10
 
 ### Added
 
 - **`claude-fable-5-2`, `muse-ember-1.0` and `longcat-2.5-free` join the catalog because Zen now serves them.** `GET /zen/v1/models` on 2026-11-10 lists all three (84 pickable models in total). Pi's `opencode` catalog does not carry them yet and had no other differences, so their metadata comes from models.dev's `opencode` provider: Claude Fable 5.2 (Anthropic Messages, 1,000,000-token context, 128,000 max output, images), Muse Ember 1.0 (Meta's efficient Muse model on the Responses API, 1,048,576-token context, 270,000 max output, images), and LongCat 2.5 Free (Meituan, OpenAI-compatible chat completions, 1,000,000-token context, 262,144 max output, images). The catalog entries, their rows in `docs/models.md`, and the README model count, family list and free-tier list are updated to match.
 - **Their thinking ladders are recorded in `docs/effort-decisions.json`.** Claude Fable 5.2 gets `low,medium,high,xhigh,max`: Anthropic's effort docs say it supports all five levels, and models.dev publishes the same mapping for the gateway. Muse Ember 1.0 gets `minimal,low,medium,high,xhigh,max`: Meta's model page gives "minimal" to "max" and its reasoning page confirms `max` for `muse-ember-1.0`. LongCat 2.5 Free gets `minimal,low,medium,high,xhigh`: LongCat's chat-completions and Anthropic pages document only a thinking on/off switch, but its Responses API page documents `reasoning.effort` up to `xhigh` for LongCat-2.5, so the ladder follows the vendor's enum minus `none` (models.dev lists only a toggle). None of the three ladders is measured: the paid models need gateway credit, and free-tier probes from the sync host are refused.
+
 ## [0.1.64] - 2026-11-08
 
 ### Added
@@ -110,6 +131,7 @@
 ### Changed
 
 - **The OSV scan ignores the dev-only `glob` and `minimatch` advisories** (packaging, lint and test tooling only, not shipped in the extension; their fixes sit in majors the dependents do not accept). No change to the extension itself.
+
 ## [0.1.63] - 2026-11-04
 
 ### Added
@@ -120,6 +142,7 @@
 ### Changed
 
 - **`src/provider.ts` formatting no longer fights between the two formatters.** Since 0.1.62, the multi-line `modelConfig` cast is written in the one wrap that both oxfmt (the CI Format gate) and eslint-plugin-prettier accept, so any change touching that file passes both. No behavior change.
+
 ## [0.1.62] - 2026-10-31
 
 ### Changed
@@ -130,6 +153,7 @@
 ### Removed
 
 - **`gemini-3-flash` and `gemini-3.1-pro` are retired because Zen no longer serves them.** `GET /zen/v1/models` on 2026-10-31 lists only `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash` and `gemini-4-argon` in the Gemini family. Pi's `opencode` catalog had no other differences. The catalog entries, their rows in `docs/models.md`, and the README family summary are updated to match (78 models total).
+
 ## [0.1.61] - 2026-10-27
 
 ### Removed
@@ -222,11 +246,11 @@
 
 ### Fixed
 
-- **`bun run sync:pi --check` now reaches a docs row the docs spell differently, and reports an entry no row matches at all.** `docsRowCandidates` built the docs lookup from the id (`glm-5.2` → `Glm 5.2`) and from the catalog `name`, and both were matched literally, so the row the docs write `| GLM-5.2 |` was never reached: 21 of 22 entries were compared. A dash and a space are the same separator in a model name now, so either spelling finds the row — `syncDocs` reaches it today only because Pi's name is `GLM-5.2`, and the moment Pi drops the model the row would keep values nothing checks, the same silent skip that let `x-preview-f-free` drift. An entry *no* row matches is now reported too (the one state where even `syncDocs` has nothing to compare against) instead of `continue`-ing past it. Verified against the live sources: 22/22 entries reached, no standing warnings, `bun run sync:pi` exits 0 (`c12696c`).
+- **`bun run sync:pi --check` now reaches a docs row the docs spell differently, and reports an entry no row matches at all.** `docsRowCandidates` built the docs lookup from the id (`glm-5.2` → `Glm 5.2`) and from the catalog `name`, and both were matched literally, so the row the docs write `| GLM-5.2 |` was never reached: 21 of 22 entries were compared. A dash and a space are the same separator in a model name now, so either spelling finds the row — `syncDocs` reaches it today only because Pi's name is `GLM-5.2`, and the moment Pi drops the model the row would keep values nothing checks, the same silent skip that let `x-preview-f-free` drift. An entry _no_ row matches is now reported too (the one state where even `syncDocs` has nothing to compare against) instead of `continue`-ing past it. Verified against the live sources: 22/22 entries reached, no standing warnings, `bun run sync:pi` exits 0 (`c12696c`).
 
 ### Removed
 
-- **Retired the three models Zen no longer serves.** `bun run sync:pi` reported `hy3-free`, `laguna-s-2.1-free` and `x-preview-f-free` as absent from Pi *and* missing from Zen's live model list, so their picker entries could only fail at request time. All three are dropped from `ZEN_MODEL_CATALOG` and from the two id-keyed sets that may only name live entries (`NO_TOOL_MODEL_IDS`, `REASONING_CONTENT_WORKAROUND_STATIC_SET`) — the catalog gate fails when a retired id stays behind in them. `docs/models.md` loses the three table rows plus their mentions in the tool-less list, the `reasoning_content` workaround row and the preview-model note, and gains a line under "Removed from the API"; `README.md` and `tests/model-catalog.test.ts` follow. `deepseek-v4-flash-free` stays: Zen still serves it, Pi's data just lags. The retirement also clears the docs/catalog disagreement the gate reported for `x-preview-f-free` (context 1,000,000 vs 262,144, max output 131,072 vs 65,536) (`f0b4146`).
+- **Retired the three models Zen no longer serves.** `bun run sync:pi` reported `hy3-free`, `laguna-s-2.1-free` and `x-preview-f-free` as absent from Pi _and_ missing from Zen's live model list, so their picker entries could only fail at request time. All three are dropped from `ZEN_MODEL_CATALOG` and from the two id-keyed sets that may only name live entries (`NO_TOOL_MODEL_IDS`, `REASONING_CONTENT_WORKAROUND_STATIC_SET`) — the catalog gate fails when a retired id stays behind in them. `docs/models.md` loses the three table rows plus their mentions in the tool-less list, the `reasoning_content` workaround row and the preview-model note, and gains a line under "Removed from the API"; `README.md` and `tests/model-catalog.test.ts` follow. `deepseek-v4-flash-free` stays: Zen still serves it, Pi's data just lags. The retirement also clears the docs/catalog disagreement the gate reported for `x-preview-f-free` (context 1,000,000 vs 262,144, max output 131,072 vs 65,536) (`f0b4146`).
 
 ## [0.1.52] - 2026-09-16
 
@@ -284,7 +308,7 @@
 
 ### Changed
 
-- **README publishing notes now match the publish workflow: releases go to the VS Code Marketplace *and* Open VSX.** The README claimed the extension is published "**only** to the VS Code Marketplace — do not publish it to Open VSX" (written 2026-08-15), but `.github/workflows/publish.yml` (2026-08-30) publishes the same VSIX to both registries via `VSCE_PAT` / `OVSX_PAT`, and 0.1.45 / 0.1.46 are live on Open VSX. The workflow is the deliberate, newer decision and is left unchanged; only the stale documentation was corrected.
+- **README publishing notes now match the publish workflow: releases go to the VS Code Marketplace _and_ Open VSX.** The README claimed the extension is published "**only** to the VS Code Marketplace — do not publish it to Open VSX" (written 2026-08-15), but `.github/workflows/publish.yml` (2026-08-30) publishes the same VSIX to both registries via `VSCE_PAT` / `OVSX_PAT`, and 0.1.45 / 0.1.46 are live on Open VSX. The workflow is the deliberate, newer decision and is left unchanged; only the stale documentation was corrected.
 
 ## [0.1.46] - 2026-09-12
 
@@ -605,7 +629,6 @@
 ### Fixed
 
 - Set `supportsVision: false` for DeepSeek V4 Pro and V4 Flash (these models do not accept `image_url` input).
-
 
 ## [0.1.2] - 2026-04-24
 
