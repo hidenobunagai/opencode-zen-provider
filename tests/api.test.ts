@@ -126,6 +126,93 @@ describe("fetchWithRetry", () => {
       jest.useRealTimers();
     }
   });
+
+  it("retries after an HTTP-date Retry-After then succeeds", async () => {
+    const response = {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    } as any;
+    const retryDate = new Date(Date.now() + 1000).toUTCString();
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: { get: (name: string) => (name === "retry-after" ? retryDate : null) },
+      } as any)
+      .mockResolvedValueOnce(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(response);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("returns a 429 response immediately when an HTTP-date Retry-After exceeds the limit", async () => {
+    const response = {
+      ok: false,
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: new Headers({
+        "retry-after": new Date(Date.now() + 3600_000).toUTCString(),
+      }),
+    } as any;
+    const fetchMock = jest.fn().mockResolvedValue(response);
+    global.fetch = fetchMock;
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toBe(response);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back to backoff when the HTTP-date Retry-After is in the past", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const response = {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    } as any;
+    const pastDate = new Date(Date.now() - 60_000).toUTCString();
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 429,
+        statusText: "Too Many Requests",
+        headers: { get: (name: string) => (name === "retry-after" ? pastDate : null) },
+      } as any)
+      .mockResolvedValueOnce(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(response);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls back to backoff for an unparseable Retry-After value", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const response = {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { get: (name: string) => (name === "retry-after" ? "soon" : null) },
+      } as any)
+      .mockResolvedValueOnce(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(response);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("streamChatCompletion", () => {
