@@ -1,4 +1,9 @@
 # Change Log
+## [0.1.77] - 2026-12-02
+
+### Removed
+
+- **`beam-free` and `kimi-k2.7-code` are retired because Zen stopped serving them.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-02 returned 108 ids and neither was among them (81 pickable models now), so their catalog entries, their `docs/models.md` rows, the `kimi-k2.7-code` ladder in `docs/effort-decisions.json`, and their README mentions are removed, and the README model count drops to 81. Pi's `pi-ai@1.7.0` `opencode` catalog had no other differences.
 ## [0.1.76] - 2026-11-27
 
 ### Added

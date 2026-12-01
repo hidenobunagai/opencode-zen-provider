@@ -64,11 +64,6 @@
     "source": "OpenCode stealth model (models.dev describes it only as a 'Stealth model, free for a limited time', so there is no vendor API documentation to consult). models.dev provider opencode — the gateway's own published catalog, and the source OpenCode's #variant list is built from — marks it reasoning: true with an empty reasoning_options list and serves it on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1), so the gateway publishes no effort ladder. A live reasoning_effort probe on opencode.ai/zen/v1/chat/completions on 2026-11-08 was refused with FreeUsageLimitError (free models only answer inside OpenCode), so nothing could be measured; the picker stays off and the gateway default applies.",
     "decided": "2026-11-08"
   },
-  "kimi-k2.7-code": {
-    "efforts": [],
-    "source": "Moonshot Kimi API docs: kimi-k2.7-code has thinking always on (thinking.type accepts only \"enabled\") and reasoning_effort 'Not supported'.",
-    "decided": "2026-10-21"
-  },
   "kimi-k3.1-pro": {
     "efforts": ["low", "high", "max"],
     "source": "Moonshot Kimi API docs (platform.kimi.ai/docs/guide/use-reasoning-effort): kimi-k3.1-pro always reasons and takes top-level reasoning_effort \"low\" | \"high\" | \"max\" (default \"max\"); matches models.dev reasoning_options effort values. Zen gateway not probed (free-tier probes return FreeUsageLimitError from the VM).",
