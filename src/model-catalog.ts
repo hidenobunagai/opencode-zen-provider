@@ -1159,4 +1159,18 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     supportsThinking: true,
     supportedReasoningEfforts: ["minimal", "low", "medium", "high", "xhigh", "max"],
   },
+  {
+    id: "subq-savant-1.4-free",
+    requestModelId: "subq-savant-1.4-free",
+    name: "SubQ Savant 1.4 Free",
+    displayName: "SubQ Savant 1.4 Free",
+    routeKind: "chat_completions",
+    apiFormat: "openai",
+    contextWindow: 4194304,
+    maxOutput: 4194304,
+    supportsTools: true,
+    supportsVision: true,
+    supportsThinking: true,
+    supportedReasoningEfforts: ["low", "high", "max"],
+  },
 ];

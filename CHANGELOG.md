@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.80] - 2026-12-05
+
+### Added
+
+- **`subq-savant-1.4-free` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-05 lists it (three consecutive reads, 109 ids), while Pi's `pi-ai@1.8.0` `opencode` catalog does not know it, so its metadata comes from models.dev's `opencode` provider: SubQ Savant 1.4 Free (Subquadratic's long-context reasoning model, beta and free) takes text and images on OpenAI-compatible chat completions with a 4,194,304-token context, 4,194,304 max output and tool calling. The catalog entry, its row in `docs/models.md`, the README free-tier list and the README model count (82) are updated. Pi's catalog had no other differences.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `subq-savant-1.4-free` gets `low,high,max` (default `high`). The vendor's API docs (docs.subq.ai) state that Savant always reasons and accepts `low`, `high` or `max` (`none` returns 400), and the gateway publishes the same ladder in `GET /zen/v1/models` and models.dev. The ladder is not measured: the free tier refuses requests made outside OpenCode.
+
 ## [0.1.79] - 2026-12-02
 
 ### Fixed
