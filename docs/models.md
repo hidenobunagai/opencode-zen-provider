@@ -132,6 +132,7 @@ rather than the table.
 | Qwen3.8 Max | 262,144 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | OpenAI |
 | Seaglass Alpha Free | 1,048,576 | 131,072 | ✗ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | OpenAI |
 | SubQ Savant 1.4 Free | 4,194,304 | 4,194,304 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
+| Tinsel Alpha Free | 1,048,576 | 524,288 | ✓ | ✓ | ✓ (`max`) | Responses |
 
 Family notes (the table above cannot carry them, so they live here):
 

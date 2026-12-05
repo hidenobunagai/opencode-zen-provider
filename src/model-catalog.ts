@@ -1173,4 +1173,18 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     supportsThinking: true,
     supportedReasoningEfforts: ["low", "high", "max"],
   },
+  {
+    id: "tinsel-alpha-free",
+    requestModelId: "tinsel-alpha-free",
+    name: "Tinsel Alpha Free",
+    displayName: "Tinsel Alpha Free",
+    routeKind: "responses",
+    apiFormat: "openai",
+    contextWindow: 1048576,
+    maxOutput: 524288,
+    supportsTools: true,
+    supportsVision: true,
+    supportsThinking: true,
+    supportedReasoningEfforts: ["max"],
+  },
 ];

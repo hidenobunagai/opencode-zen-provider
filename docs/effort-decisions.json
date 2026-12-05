@@ -128,5 +128,10 @@
     "efforts": ["low", "high", "max"],
     "source": "Vendor docs (https://docs.subq.ai/llms-full.txt, Models page and FAQ): SubQ Savant 'always reasons before it answers' and accepts reasoning effort 'low, high, or max' (default high); 'none' returns 400 unsupported_value, so the ladder has no off rung. The gateway publishes the same ladder: GET /zen/v1/models capabilities.reasoning.effort = low/high/max (three consecutive reads on 2026-12-05) and models.dev provider opencode reasoning_options effort low/high/max on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1). Not measured: the free tier refuses requests made outside OpenCode.",
     "decided": "2026-12-05"
+  },
+  "tinsel-alpha-free": {
+    "efforts": ["max"],
+    "source": "OpenCode stealth model (models.dev describes it only as a 'Stealth reasoning model, free for a limited time', so there is no vendor API documentation to consult). models.dev provider opencode, the gateway's own published catalog, lists reasoning_options effort max on the OpenAI route (opencode.ai/inference/openai/v1), and GET /zen/v1/models publishes the same single-rung effort list under capabilities.reasoning (recommended_api responses; reads on 2026-12-06). A live reasoning_effort probe on opencode.ai/zen/v1/responses on 2026-12-06 was refused with FreeUsageLimitError, so the ladder is not measured.",
+    "decided": "2026-12-06"
   }
 }

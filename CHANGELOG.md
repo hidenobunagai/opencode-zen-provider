@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.81] - 2026-12-06
+
+### Added
+
+- **`tinsel-alpha-free` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-06 lists it (110 ids), while Pi's `pi-ai@1.8.0` `opencode` catalog does not know it, so its metadata comes from models.dev's `opencode` provider: Tinsel Alpha Free (an OpenCode stealth reasoning model, free for a limited time) takes text and images on the OpenAI Responses route (the gateway's `recommended_api`) with a 1,048,576-token context, 524,288 max output and tool calling. The catalog entry, its row in `docs/models.md`, the README free-tier list and the README model count (83) are updated. Pi's catalog had no other differences, and no unreleased commits ride along in this version.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `tinsel-alpha-free` gets the single rung `max`, the gateway's published mapping (models.dev and the effort list in `GET /zen/v1/models`); a stealth model has no vendor documentation. The ladder is not measured: a free-tier probe from the sync host was refused with `FreeUsageLimitError`.
+
 ## [0.1.80] - 2026-12-05
 
 ### Added
