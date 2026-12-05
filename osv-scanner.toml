@@ -32,3 +32,7 @@ reason = "Dev-only: glob 13.0.6 comes from @vscode/vsce (packaging tool, not shi
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 reason = "Dev-only: minimatch 10.2.6 (eslint, @vscode/vsce, typescript-eslint) is lint and packaging tooling, not shipped in the extension; the fix exists only in minimatch 11.0.8, a major its dependents do not accept"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "Dev-only: glob 13.0.6 (@vscode/vsce, packaging tool) and glob 7.2.3 (jest via test-exclude) are packaging and test tooling, not shipped in the extension, which has no runtime dependencies; the issue is an absolute ignore pattern bypass when root/cwd contains braces, and the fix exists only in glob 14.0.6, outside the ranges vsce and jest declare"
