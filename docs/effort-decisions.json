@@ -1,4 +1,9 @@
 {
+  "amazon-ergo-1.0": {
+    "efforts": ["low", "medium", "high", "xhigh", "max"],
+    "source": "The gateway's own published catalog: GET opencode.ai/zen/v1/models (read 3 times on 2026-12-08) lists capabilities.reasoning.effort low/medium/high/xhigh/max with default medium for amazon-ergo-1.0 on the OpenAI-compatible chat-completions endpoint (opencode.ai/inference/openai/v1), and models.dev provider opencode lists the same reasoning_options. Amazon publishes no separate API reference for the open-weights checkpoint, so this ladder is the gateway's mapping rather than a vendor enum. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-08"
+  },
   "big-pickle": {
     "efforts": [],
     "source": "OpenCode's own free stealth model: pi-ai opencode:big-pickle has reasoning:true with no level map, models.dev provider opencode lists no reasoning options, and there is no vendor documentation to consult. Recording an empty ladder rather than guessing; revisiting needs a live probe against the Zen API with an API key.",
@@ -19,10 +24,10 @@
     "source": "Anthropic Effort docs: 'On Claude Opus 4.5, the only extended-thinking-only model that supports effort'; the level table gates max/xhigh per model and leaves low/medium/high for Opus 4.5. models.dev provider opencode independently lists low/medium/high for this id.",
     "decided": "2026-10-21"
   },
-  "claude-sonnet-4-5": {
-    "efforts": [],
-    "source": "Anthropic Effort docs: Sonnet 4.5 is absent from the effort 'Supported models' list (Sonnet 4.6/5/5.5 are listed). It reasons with a budget_tokens ceiling, so there is no ladder to expose. models.dev provider opencode also shows only budget_tokens for it.",
-    "decided": "2026-10-21"
+  "deepseek-v4.1-flash-ultra-fast": {
+    "efforts": ["low", "high", "max"],
+    "source": "The gateway's own published catalog: GET opencode.ai/zen/v1/models (read 3 times on 2026-12-08) lists capabilities.reasoning toggle plus effort low/high/max for deepseek-v4.1-flash-ultra-fast on the OpenAI-compatible chat-completions endpoint (reasoning_field reasoning_content), and models.dev provider opencode lists the same reasoning_options. It shares canonical_id deepseek/deepseek-v4.1-flash-1017 with deepseek-v4.1-flash, whose ladder is also low/high/max, so the two agree. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-08"
   },
   "flint-40b-free": {
     "efforts": ["low", "medium", "high", "xhigh", "max"],

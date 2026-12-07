@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.83] - 2026-12-08
+
+### Added
+
+- **`amazon-ergo-1.0` and `deepseek-v4.1-flash-ultra-fast` join the catalog because Zen now serves them.** `GET /zen/v1/models` on 2026-12-08 lists both (111 ids, three consecutive reads), while Pi's `pi-ai@1.8.0` `opencode` catalog does not know either, so their metadata comes from models.dev's `opencode` provider. Amazon Ergo 1.0 (an open-weights agentic reasoning model) is text-only on OpenAI-compatible chat completions with a 1,048,576-token context, 131,072 max output and tool calling. DeepSeek V4.1 Flash Ultra Fast (a faster-serving variant of the October 17 DeepSeek V4.1 Flash, same canonical model) takes text and images on chat completions with a 1,000,000-token context, 384,000 max output and tool calling; like its sibling it streams `reasoning_content`, which the existing `deepseek-` prefix detection already covers. Their rows in `docs/models.md`, the README family list and the README model count (84) are updated.
+- **Their thinking ladders are recorded in `docs/effort-decisions.json`.** `amazon-ergo-1.0` gets `low`, `medium`, `high`, `xhigh`, `max` and `deepseek-v4.1-flash-ultra-fast` gets `low`, `high`, `max`, both from the gateway's own published effort lists (`GET /zen/v1/models` and models.dev); the DeepSeek ladder matches `deepseek-v4.1-flash`. Neither is measured, because the paid models need gateway credit.
+
+### Removed
+
+- **`claude-sonnet-4-5` is retired because Zen no longer serves it.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-08 no longer list it, so the catalog entry, its `docs/models.md` row, its empty-ladder decision in `docs/effort-decisions.json` and the README "Sonnet 4.5" mention (now Sonnet 4.6–5.5) are removed. Pi's catalog had no other differences, and no unreleased commits ride along in this version.
+
 ## [0.1.82] - 2026-12-07
 
 ### Fixed
