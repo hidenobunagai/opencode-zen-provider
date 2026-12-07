@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.82] - 2026-12-07
+
+### Fixed
+
+- **Token estimation now counts image parts instead of treating them as zero tokens.** `estimateMessagesTokens` counted plain text, data text, tool calls and tool results, but an image part (`image/*` data part) matched none of those branches and contributed nothing, even though `convertMessages` forwards images to the API as `image_url` parts and vision models consume a substantial number of tokens per image. Screenshot-heavy conversations therefore passed the provider's context-window check with a large undercount and only failed at the API with a token-limit error. Each image part now counts at the new flat `IMAGE_TOKEN_ESTIMATE` (1,000 tokens): vision schemes typically charge a base amount plus a per-tile amount, so a typical screenshot lands in the high hundreds to low thousands, and a flat conservative value is used because the estimator has no image dimensions to tile from.
+
 ## [0.1.81] - 2026-12-06
 
 ### Added

@@ -1,5 +1,7 @@
 import * as vscode from "vscode";
+import { IMAGE_TOKEN_ESTIMATE } from "./constants";
 import {
+  extractImageData,
   getDataPartTextValue,
   getTextPartValue,
   getToolCallInfo,
@@ -70,6 +72,16 @@ export function estimateMessagesTokens(
       const textValue = getTextPartValue(part) ?? getDataPartTextValue(part);
       if (textValue !== undefined) {
         total += estimateTokens(textValue);
+        continue;
+      }
+
+      // Image parts carry no text value either, but convertMessages
+      // forwards them to the API as image_url parts and vision models
+      // consume a substantial number of tokens per image. Count each
+      // image at the flat estimate instead of zero, for the same reason
+      // tool calls and results are counted below.
+      if (extractImageData(part)) {
+        total += IMAGE_TOKEN_ESTIMATE;
         continue;
       }
 
