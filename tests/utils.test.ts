@@ -108,6 +108,44 @@ describe("estimateMessagesTokens", () => {
     expect(estimateMessagesTokens(messages as any)).toBe(estimateTokens(resultText));
   });
 
+  it("counts an image part at the flat image estimate instead of zero tokens", () => {
+    const { IMAGE_TOKEN_ESTIMATE } =
+      require("../src/constants") as typeof import("../src/constants");
+    const messages = [
+      {
+        content: [{ mimeType: "image/png", data: new Uint8Array([1, 2, 3]) }],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(IMAGE_TOKEN_ESTIMATE);
+    expect(estimateMessagesTokens(messages as any)).toBeGreaterThan(0);
+  });
+
+  it("adds image estimates per image and alongside text without double counting", () => {
+    const { IMAGE_TOKEN_ESTIMATE } =
+      require("../src/constants") as typeof import("../src/constants");
+    const messages = [
+      {
+        content: [
+          new vscode.LanguageModelTextPart("Hello"),
+          { mimeType: "image/png", data: new Uint8Array([1, 2, 3]) },
+          { mimeType: "image/jpeg", bytes: new Uint8Array([4, 5, 6]) },
+        ],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(
+      estimateTokens("Hello") + IMAGE_TOKEN_ESTIMATE * 2,
+    );
+  });
+
+  it("does not count a non-image data part as an image", () => {
+    const messages = [
+      {
+        content: [{ mimeType: "application/octet-stream", data: new Uint8Array([1, 2, 3]) }],
+      },
+    ];
+    expect(estimateMessagesTokens(messages as any)).toBe(0);
+  });
+
   it("adds text, tool call and tool result parts without double counting", () => {
     const args = { path: "/tmp/file.txt" };
     const resultText = "file contents here";

@@ -19,6 +19,20 @@ export function calculateSafetyMargin(contextWindow: number): number {
 /** Default token limit if model info is unknown */
 export const DEFAULT_MAX_OUTPUT_TOKENS = 65536;
 
+/**
+ * Flat token estimate for one image part in token counting.
+ *
+ * Vision models do not bill images by their byte size: common schemes
+ * charge a base amount plus a per-tile amount (for example 85 tokens
+ * plus 170 tokens per 512x512 tile), so a typical screenshot lands in
+ * the high hundreds to low thousands of tokens. The estimator has no
+ * image dimensions to tile from, so it uses this flat per-image value
+ * as a conservative approximation. Counting an image as zero tokens —
+ * the previous behavior — let screenshot-heavy conversations pass the
+ * provider's context-window check and fail only at the API.
+ */
+export const IMAGE_TOKEN_ESTIMATE = 1000;
+
 /** Maximum retry delay in milliseconds */
 export const MAX_RETRY_DELAY_MS = 30000;
 
