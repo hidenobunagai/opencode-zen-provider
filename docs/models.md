@@ -122,6 +122,7 @@ rather than the table.
 | MiniMax M3 | 512,000 | 128,000 | ✓ | ✓ | ✗ | OpenAI |
 | Mistral Large 4 | 524,288 | 262,144 | ✓ | ✓ | ✓ (`high`) | OpenAI |
 | Muse Ember 1.0 | 1,048,576 | 270,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
+| Muse Ember 1.1 Free | 1,048,576 | 270,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
 | Muse Spark 1.2 | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | Responses |
 | Muse Spark 1.3 | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | Responses |
 | Muse Wonder | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
@@ -133,7 +134,6 @@ rather than the table.
 | Qwen3.8 Max | 262,144 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | OpenAI |
 | Seaglass Alpha Free | 1,048,576 | 131,072 | ✗ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | OpenAI |
 | SubQ Savant 1.4 Free | 4,194,304 | 4,194,304 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
-| Tinsel Alpha Free | 1,048,576 | 524,288 | ✓ | ✓ | ✓ (`max`) | Responses |
 
 Family notes (the table above cannot carry them, so they live here):
 

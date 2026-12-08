@@ -45,7 +45,7 @@ current OpenCode Zen API lineup — every id `GET https://opencode.ai/zen/v1/mod
 - MiniMax: M2.5, M2.7, M3
 - Qwen: 3.5 / 3.6 Plus, 3.8 Flash / Max
 - Others: Amazon Ergo 1.0, Muse Ember / Spark / Wonder, Nemotron, Flint, Tencent Hy4 flash
-- Free tier: Big Pickle, `flint-40b-free`, `hy4-flash-free`, `iceman-free`, `nemotron-3.5-lightning-free`, `seaglass-alpha-free`, `subq-savant-1.4-free`, `tinsel-alpha-free`, and more
+- Free tier: Big Pickle, `flint-40b-free`, `hy4-flash-free`, `iceman-free`, `nemotron-3.5-lightning-free`, `muse-ember-1.1-free`, `seaglass-alpha-free`, `subq-savant-1.4-free`, and more
 
 For the full table of capabilities (context window, vision, tools, thinking, API format), see [docs/models.md](docs/models.md). The catalog and that table are generated — run `bun run sync:pi:write` to re-mirror them from the Zen API.
 

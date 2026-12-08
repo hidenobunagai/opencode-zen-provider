@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.84] - 2026-12-09
+
+### Added
+
+- **`muse-ember-1.1-free` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-09 lists it (111 ids), while Pi's `pi-ai@1.8.0` `opencode` catalog does not know it, so its metadata comes from models.dev's `opencode` provider. Muse Ember 1.1 Free (Meta's efficient reasoning model for agent work, free for a limited time) takes text and images on the Responses API with a 1,048,576-token context, 270,000 max output and tool calling. The catalog entry, its row in `docs/models.md` and the README free-tier list are updated.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `muse-ember-1.1-free` gets `minimal`, `low`, `medium`, `high`, `xhigh`, `max` (default `max`), from Meta's Model API docs and the gateway's own published effort list (`GET /zen/v1/models`), matching `muse-ember-1.0`. It is not measured: the free tier refuses requests made outside OpenCode.
+
+### Removed
+
+- **`tinsel-alpha-free` is retired because Zen no longer serves it.** Repeated reads of `GET /zen/v1/models` on 2026-12-09 no longer list it, so the catalog entry, its `docs/models.md` row, its decision in `docs/effort-decisions.json` and the README free-tier mention are removed. Pi's catalog had no differences, and no unreleased commits ride along in this version.
+
 ## [0.1.83] - 2026-12-08
 
 ### Added
