@@ -124,6 +124,11 @@
     "source": "models.dev provider opencode — the gateway's own published catalog — lists effort values low/medium/xhigh for this id; pi-ai has no thinkingLevelMap here. Replaces the low/medium/high/xhigh that had been borrowed from Command Code's gateway, which was a guess for a different gateway rather than evidence for this one.",
     "decided": "2026-10-21"
   },
+  "qwen3.8-omni-flash": {
+    "efforts": ["low", "medium", "xhigh"],
+    "source": "QwenCloud OpenAI-chat reference (docs.qwencloud.com/api-reference/chat/openai-chat, read 2026-12-10): qwen3.8-omni-flash thinks by default with reasoning_effort defaulting to xhigh; the page says to choose low, medium or xhigh for the thinking effort (minimal maps to low, high and max map to xhigh) and that none disables thinking, so none is the off switch rather than an effort rung, and reasoning_effort cannot be combined with thinking_budget. The gateway's own published catalog agrees: GET /zen/v1/models capabilities.reasoning.effort = none/low/medium/xhigh with default xhigh on the OpenAI-compatible chat-completions endpoint (opencode.ai/inference/openai/v1), and so does models.dev provider opencode. The extension's effort enum has no 'none' rung, so the ladder is the three real rungs, as for qwen3.8-flash and qwen3.8-max. Not measured: the model is paid and the account has no Zen credit.",
+    "decided": "2026-12-10"
+  },
   "qwen3.8-max": {
     "efforts": ["low", "medium", "xhigh"],
     "source": "QwenCloud OpenAI-chat reference (docs.qwencloud.com/api-reference/chat/openai-chat): qwen3.8-max reasoning_effort options are low, medium and xhigh (default xhigh); high maps to xhigh, so it is not a separate rung. The Anthropic-compatible page (docs.qwencloud.com/api-reference/chat/anthropic) lists the same three for output_config.effort, and models.dev provider opencode agrees. Replaces low/medium/high/xhigh, which offered a rung the vendor does not define.",

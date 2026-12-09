@@ -1,5 +1,14 @@
 # Change Log
 
+## [0.1.85] - 2026-12-10
+
+### Added
+
+- **`qwen3.8-omni-flash` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-10 lists it (112 ids), while Pi's `pi-ai@1.8.0` `opencode` catalog does not know it, so its metadata comes from models.dev's `opencode` provider. Qwen3.8 Omni Flash (Qwen's omni model for text, vision, audio and multimodal agent tasks; this extension sends text and images) is on OpenAI-compatible chat completions with a 1,000,000-token context, 131,072 max output and tool calling. Its row in `docs/models.md`, the README family list and the README model count (85) are updated.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `qwen3.8-omni-flash` gets `low`, `medium`, `xhigh` (default `xhigh`), from the QwenCloud OpenAI-chat reference, which says to choose one of those three, maps `minimal` to `low` and `high`/`max` to `xhigh`, and treats `none` as the switch that disables thinking. The gateway's own effort list (`GET /zen/v1/models` and models.dev) agrees apart from also listing `none`; the extension's effort enum has no `none` rung, so it is left out, as it is for the sibling `qwen3.8-flash` and `qwen3.8-max`. Not measured: the model is paid and needs gateway credit.
+
+No unreleased commits ride along in this version; Pi's catalog had no differences and no catalog entries were retired.
+
 ## [0.1.84] - 2026-12-09
 
 ### Added

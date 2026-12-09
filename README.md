@@ -33,7 +33,7 @@ VS Code extension project for using OpenCode Zen models in Copilot Chat with you
 
 The extension bundles a static `ZEN_MODEL_CATALOG` (in `src/model-catalog.ts`) that mirrors the
 current OpenCode Zen API lineup — every id `GET https://opencode.ai/zen/v1/models` serves, about
-84 models. The main families:
+85 models. The main families:
 
 - Anthropic: Claude Fable 5 / 5.1 / 5.2, Haiku 4.5 / 5.5, Opus 4.5–5.5, Sonnet 4.6–5.5
 - DeepSeek: V4 Pro, V4.1 Flash / Flash Ultra Fast
@@ -43,7 +43,7 @@ current OpenCode Zen API lineup — every id `GET https://opencode.ai/zen/v1/mod
 - Grok: Build 0.1, 4.5, 4.6, 4.7
 - Kimi: K3, K3.1 Pro
 - MiniMax: M2.5, M2.7, M3
-- Qwen: 3.5 / 3.6 Plus, 3.8 Flash / Max
+- Qwen: 3.5 / 3.6 Plus, 3.8 Flash / Max / Omni Flash
 - Others: Amazon Ergo 1.0, Muse Ember / Spark / Wonder, Nemotron, Flint, Tencent Hy4 flash
 - Free tier: Big Pickle, `flint-40b-free`, `hy4-flash-free`, `iceman-free`, `nemotron-3.5-lightning-free`, `muse-ember-1.1-free`, `seaglass-alpha-free`, `subq-savant-1.4-free`, and more
 

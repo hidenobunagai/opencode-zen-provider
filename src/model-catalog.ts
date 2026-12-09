@@ -1202,4 +1202,18 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     supportsThinking: true,
     supportedReasoningEfforts: ["minimal", "low", "medium", "high", "xhigh", "max"],
   },
+  {
+    id: "qwen3.8-omni-flash",
+    requestModelId: "qwen3.8-omni-flash",
+    name: "Qwen3.8 Omni Flash",
+    displayName: "Qwen3.8 Omni Flash",
+    routeKind: "chat_completions",
+    apiFormat: "openai",
+    contextWindow: 1000000,
+    maxOutput: 131072,
+    supportsTools: true,
+    supportsVision: true,
+    supportsThinking: true,
+    supportedReasoningEfforts: ["low", "medium", "xhigh"],
+  },
 ];
