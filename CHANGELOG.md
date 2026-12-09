@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.86] - 2026-12-10
+
+### Changed
+
+- **`subq-savant-1.4-free` now goes through the Responses API.** `pi-ai@1.9.0` (published the same day as 0.1.85, after its CI run began) moves the model's `opencode` transport from OpenAI-compatible chat completions to the OpenAI Responses API, so the catalog's `routeKind` becomes `responses` and its `docs/models.md` row reads "Responses". Its `low`, `high`, `max` ladder is unchanged. Everything else in Pi's 91-model catalog matches; no models were added or retired, and no unreleased commits ride along in this version.
+
 ## [0.1.85] - 2026-12-10
 
 ### Added

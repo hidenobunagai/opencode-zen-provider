@@ -1151,7 +1151,7 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     requestModelId: "subq-savant-1.4-free",
     name: "SubQ Savant 1.4 Free",
     displayName: "SubQ Savant 1.4 Free",
-    routeKind: "chat_completions",
+    routeKind: "responses",
     apiFormat: "openai",
     contextWindow: 4194304,
     maxOutput: 4194304,
