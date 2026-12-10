@@ -36,3 +36,15 @@ reason = "Dev-only: minimatch 10.2.6 (eslint, @vscode/vsce, typescript-eslint) i
 [[IgnoredVulns]]
 id = "GHSA-c6wh-w8c3-cv3g"
 reason = "Dev-only: glob 13.0.6 (@vscode/vsce, packaging tool) and glob 7.2.3 (jest via test-exclude) are packaging and test tooling, not shipped in the extension, which has no runtime dependencies; the issue is an absolute ignore pattern bypass when root/cwd contains braces, and the fix exists only in glob 14.0.6, outside the ranges vsce and jest declare"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+reason = "Dev-only: css-what 6.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in css-what 8.1.0, outside the ^6 range cheerio-select and css-select declare"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+reason = "Dev-only: css-what 6.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in css-what 8.1.0, outside the ^6 range cheerio-select and css-select declare"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+reason = "Dev-only: css-what 6.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in css-what 8.1.0, outside the ^6 range cheerio-select and css-select declare"
