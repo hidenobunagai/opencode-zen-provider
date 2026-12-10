@@ -29,10 +29,10 @@
     "source": "The gateway's own published catalog: GET opencode.ai/zen/v1/models (read 3 times on 2026-12-08) lists capabilities.reasoning toggle plus effort low/high/max for deepseek-v4.1-flash-ultra-fast on the OpenAI-compatible chat-completions endpoint (reasoning_field reasoning_content), and models.dev provider opencode lists the same reasoning_options. It shares canonical_id deepseek/deepseek-v4.1-flash-1017 with deepseek-v4.1-flash, whose ladder is also low/high/max, so the two agree. Not probed: the paid model needs gateway credit.",
     "decided": "2026-12-08"
   },
-  "flint-40b-free": {
-    "efforts": ["low", "medium", "high", "xhigh", "max"],
-    "source": "models.dev provider opencode — the gateway's own published catalog — lists reasoning_options effort low/medium/high/xhigh/max for flint-40b-free, and the Zen console docs (opencode.ai/docs/zen) serve it on the OpenAI-compatible chat-completions endpoint. Recursive's own serving kit (huggingface.co/RecursiveSI/flint, sglang/README.md) states the checkpoint decides on each turn whether to reason and has no switch or budget, so this ladder is the gateway's mapping rather than a vendor reasoning_effort enum.",
-    "decided": "2026-10-22"
+  "flint-v1.1-free": {
+    "efforts": [],
+    "source": "Recursive's model card (huggingface.co/RecursiveSI/flint-v1.1, README.md, read 2026-12-11) describes reasoning and multi-turn tool use over an OpenAI-compatible server and documents only sampling settings and an output budget of at least 32768 tokens including reasoning; it names no reasoning_effort parameter, and the sglang serving kit for Flint has no switch or budget (the checkpoint decides each turn whether to reason). The gateway agrees: GET /zen/v1/models (read 2026-12-11) lists capabilities.reasoning supported with effort_updates false and no effort list for flint-v1.1-free, and models.dev provider opencode lists reasoning true with reasoning_options [] on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1). So there is no ladder to expose and the picker stays off. Not probed: the free tier refuses requests made outside OpenCode.",
+    "decided": "2026-12-11"
   },
   "gemini-4-carbon": {
     "efforts": ["low", "medium", "high"],

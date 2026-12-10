@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.87] - 2026-12-11
+
+### Added
+
+- **`flint-v1.1-free` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-11 lists it, while Pi's `pi-ai@1.9.0` `opencode` catalog does not know it, so its metadata comes from the Zen list and models.dev's `opencode` provider. Flint 1.1 Free (Recursive's mixture-of-experts coding model, free for a limited time) takes text on the OpenAI-compatible chat-completions endpoint with a 262,144-token context, 262,144 max output and tool calling. It returns reasoning in `reasoning_content`, so it replaces `flint-40b-free` in the reasoning-content workaround set. The catalog entry, its row in `docs/models.md` and the README free-tier list are updated.
+- **Its thinking ladder is recorded as empty in `docs/effort-decisions.json`.** Recursive's model card documents reasoning and tool use but no `reasoning_effort` parameter, and the gateway publishes no effort list for it (`effort_updates` false; models.dev `reasoning_options` is empty), so the picker stays off. It is not measured: the free tier refuses requests made outside OpenCode.
+
+### Removed
+
+- **`flint-40b-free` is retired because Zen no longer serves it.** `GET /zen/v1/models` on 2026-12-11 no longer lists it (models.dev marks it deprecated), so the catalog entry, its `docs/models.md` row, its decision in `docs/effort-decisions.json` and its place in the reasoning-content workaround set are removed. Pi's catalog had no differences, and no unreleased commits ride along in this version.
+
 ## [0.1.86] - 2026-12-10
 
 ### Changed
