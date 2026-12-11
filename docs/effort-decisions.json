@@ -59,6 +59,11 @@
     "source": "OpenAI API docs: the GPT-6.2 Sol model page (developers.openai.com/api/docs/models/gpt-6.2-sol) and the reasoning guide (developers.openai.com/api/docs/guides/reasoning) say GPT-6.2 Astra and GPT-6.2 Sol reject reasoning effort none with HTTP 400, and the GPT-6.2 latest-model guide (developers.openai.com/api/docs/guides/latest-model) tells callers using none or minimal to use low instead, so low is the floor. models.dev provider opencode, the gateway's own published mapping, lists reasoning_options effort low/medium/high/xhigh/max on the Responses route, matching the GPT-6.1 Sol ladder (low..max, no none/minimal). Not probed: the paid model needs gateway credit.",
     "decided": "2026-11-18"
   },
+  "gpt-6.3-astra": {
+    "efforts": ["low", "medium", "high", "xhigh", "max"],
+    "source": "OpenAI API docs: the GPT-6.3 Astra model page (developers.openai.com/api/docs/models/gpt-6.3-astra, read 2026-12-12) states 'For a fixed reasoning effort, choose low, medium, high, xhigh, or max' (omit for persistent reasoning), and the reasoning guide (developers.openai.com/api/docs/guides/reasoning) lists the same five levels (low, medium, high, xhigh, max). The gateway agrees: GET /zen/v1/models (three consecutive reads on 2026-12-12) publishes capabilities.reasoning.effort low/medium/high/xhigh/max on the Responses route (recommended_api responses), and models.dev provider opencode lists the same reasoning_options. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-12"
+  },
   "hy4-flash-free": {
     "efforts": ["high"],
     "source": "Tencent Cloud TokenHub deep-thinking docs (cloud.tencent.com/document/product/1823/131208): hy4-flash, hy4 and hy4-preview take reasoning_effort 'default high; supports high, no_think', and thinking.type enabled|disabled (default enabled). no_think turns reasoning off, so it is not a picker rung, which leaves high as the only rung. models.dev provider opencode (the gateway's published mapping, on opencode.ai/inference/openai/v1) lists effort none/high, the same switch under the gateway's name, minus none. The Hy4-preview chat template on Hugging Face also accepts only high or no_think. Pi's opencode catalog does not carry the model yet. Not probed: free-tier requests from the sync host are refused with FreeUsageLimitError.",

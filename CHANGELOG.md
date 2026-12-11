@@ -1,5 +1,21 @@
 # Change Log
 
+## [0.1.88] - 2026-12-12
+
+### Added
+
+- **`gpt-6.3-astra` joins the catalog because Zen now serves it.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-12 list it (119 ids), while Pi's `pi-ai@1.9.1` `opencode` catalog does not know it yet, so its metadata comes from models.dev's `opencode` provider: GPT-6.3 Astra (OpenAI's flagship reasoning model for complex coding, visual design, research and professional work, with native audio understanding; this extension sends text and images) runs on the Responses API with a 1,050,000-token context, 128,000 max output, images and tool calling. The catalog entry, its row in `docs/models.md` and the README GPT family line are updated.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `gpt-6.3-astra` gets `low`, `medium`, `high`, `xhigh`, `max`, from OpenAI's GPT-6.3 Astra model page and reasoning guide, which agree with the gateway's own published effort list (`GET /zen/v1/models` and models.dev). Not probed: the paid model needs gateway credit.
+
+### Changed
+
+- **`flint-v1.1-free` now sets `supportsThinking: false` so the Thinking Effort picker stays off.** `pi-ai@1.9.1` now carries `flint-v1.1-free`, allowing `sync:pi` to apply the empty-ladder decision recorded in `docs/effort-decisions.json` in 0.1.87 (and updating its `docs/models.md` Thinking column to `✗`). The model still reasons and remains in `REASONING_CONTENT_WORKAROUND_STATIC_SET`; it simply exposes no effort parameter.
+- **CI OSV supply-chain scan ignores three dev-only `css-what` advisories** (`GHSA-2xp8-p559-r942`, `GHSA-4x64-245j-54h4`, `GHSA-9j36-46c5-8qff`, committed after 0.1.87). `css-what` 6.2.2 is reached only as a transitive packaging dependency through `@vscode/vsce` (`cheerio` -> `cheerio-select` / `css-select`), the fix exists only in 8.1.0 outside the `^6` range, and the extension ships no runtime dependencies.
+
+### Removed
+
+- **`gpt-5-nano` is retired because Zen no longer serves it.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-12 no longer list it, so its catalog entry and `docs/models.md` row are removed (catalog stays at 85 models).
+
 ## [0.1.87] - 2026-12-11
 
 ### Added

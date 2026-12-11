@@ -70,7 +70,7 @@ rather than the table.
 | DeepSeek V4.1 Flash | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | DeepSeek V4.1 Flash Free | 200,000 | 32,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | DeepSeek V4.1 Flash Ultra Fast | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
-| Flint 1.1 Free | 262,144 | 262,144 | ✗ | ✓ | ✓ | OpenAI |
+| Flint 1.1 Free | 262,144 | 262,144 | ✗ | ✓ | ✗ | OpenAI |
 | Gemini 3.5 Flash | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | OpenAI |
 | Gemini 3.5 Flash Lite | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | OpenAI |
 | Gemini 3.6 Flash | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | OpenAI |
@@ -84,7 +84,6 @@ rather than the table.
 | GLM-5.3-Flash | 1,000,000 | 131,072 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | GPT-5 | 400,000 | 128,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | Responses |
 | GPT-5 Codex | 400,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high`) | Responses |
-| GPT-5 Nano | 400,000 | 128,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | Responses |
 | GPT-5.1 | 400,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high`) | Responses |
 | GPT-5.1 Codex | 400,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high`) | Responses |
 | GPT-5.1 Codex Max | 400,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | Responses |
@@ -108,6 +107,7 @@ rather than the table.
 | GPT-6.1 Sol | 1,050,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Responses |
 | GPT-6.2 Astra | 1,050,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Responses |
 | GPT-6.2 Sol | 1,050,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Responses |
+| GPT-6.3 Astra | 1,050,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Responses |
 | Grok 4.5 | 500,000 | 500,000 | ✓ | ✓ | ✓ (`low,medium,high`) | Responses |
 | Grok 4.6 | 500,000 | 500,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | Responses |
 | Grok 4.7 | 500,000 | 500,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | Responses |

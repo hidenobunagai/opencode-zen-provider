@@ -38,7 +38,7 @@ current OpenCode Zen API lineup — every id `GET https://opencode.ai/zen/v1/mod
 - Anthropic: Claude Fable 5 / 5.1 / 5.2, Haiku 4.5 / 5.5, Opus 4.5–5.5, Sonnet 4.6–5.5
 - DeepSeek: V4 Pro, V4.1 Flash / Flash Ultra Fast
 - Gemini: 3.5 / 3.6 / 3.7 / 3.8 Flash, 4 Argon / Carbon / Hydrogen / Neon
-- GPT: 5 / 5.1 / 5.2 / 5.3 Codex / 5.4 / 5.5 / 5.6 / 6 / 6.1 / 6.2 series
+- GPT: 5 / 5.1 / 5.2 / 5.3 Codex / 5.4 / 5.5 / 5.6 / 6 / 6.1 / 6.2 / 6.3 series
 - GLM: 5.3, 5.3 Flash
 - Grok: Build 0.1, 4.5, 4.6, 4.7
 - Kimi: K3, K3.1 Pro
