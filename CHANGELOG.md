@@ -7,6 +7,10 @@
 - **SSE chunks sent as `data:` without a space are no longer silently dropped.** `streamChatCompletion` required lines to start with `"data: "`, but the SSE spec makes the space after the colon optional (and this extension's Anthropic streaming path already accepts both forms), so a gateway or CDN emitting `data:{...}` produced an apparently empty response. Both the main read loop and the final flush now share one `parseSseLine` helper that accepts either form, skips `[DONE]`, event and comment lines, and still counts malformed JSON payloads.
 - **An abandoned SSE stream is now cancelled instead of left open.** When the consumer stopped early, a request was cancelled, or the inactivity timeout fired, the reader lock was released but the underlying fetch stream was never cancelled, so the gateway kept sending a response nobody was reading. The reader is now cancelled before the lock is released (a no-op for a stream that already finished).
 
+### Removed
+
+- **`seaglass-alpha-free` retired from the catalog because Zen no longer serves it.** `GET /zen/v1/models` no longer lists the id, so the catalog sync retires the entry together with its `docs/models.md` row, its recorded effort decision, and its place in the README free-tier list. This retirement is what the catalog sync check on the 0.1.89 pull request was failing on.
+
 ## [0.1.88] - 2026-12-12
 
 ### Added
