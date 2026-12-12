@@ -462,4 +462,114 @@ describe("streamChatCompletion", () => {
 
     expect(results).toHaveLength(0);
   });
+
+  it("yields chunks sent as `data:` without a space and with CRLF endings", async () => {
+    const chunk: ZenStreamResponse = {
+      id: "1",
+      object: "chat.completion.chunk",
+      created: 1,
+      model: "kimi-k2.6",
+      choices: [{ index: 0, delta: { content: "Hello" }, finish_reason: null }],
+    };
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(`data:${JSON.stringify(chunk)}\r\n\r\n`));
+        controller.enqueue(encoder.encode("data:[DONE]\r\n\r\n"));
+        controller.close();
+      },
+    });
+
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      body: stream,
+    } as any);
+
+    const gen = streamChatCompletion(
+      "key",
+      { model: "kimi-k2.6", messages: [], stream: true },
+      `${BASE_URL}/chat/completions`,
+    );
+    const results: ZenStreamResponse[] = [];
+    for await (const item of gen) {
+      results.push(item);
+    }
+
+    expect(results).toHaveLength(1);
+    expect(results[0].choices[0].delta.content).toBe("Hello");
+  });
+
+  it("yields a final chunk that arrives without a trailing newline", async () => {
+    const chunk: ZenStreamResponse = {
+      id: "1",
+      object: "chat.completion.chunk",
+      created: 1,
+      model: "kimi-k2.6",
+      choices: [{ index: 0, delta: { content: "Tail" }, finish_reason: null }],
+    };
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(`data:${JSON.stringify(chunk)}`));
+        controller.close();
+      },
+    });
+
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      body: stream,
+    } as any);
+
+    const gen = streamChatCompletion(
+      "key",
+      { model: "kimi-k2.6", messages: [], stream: true },
+      `${BASE_URL}/chat/completions`,
+    );
+    const results: ZenStreamResponse[] = [];
+    for await (const item of gen) {
+      results.push(item);
+    }
+
+    expect(results).toHaveLength(1);
+    expect(results[0].choices[0].delta.content).toBe("Tail");
+  });
+
+  it("cancels the underlying stream when the consumer stops early", async () => {
+    const chunk: ZenStreamResponse = {
+      id: "1",
+      object: "chat.completion.chunk",
+      created: 1,
+      model: "kimi-k2.6",
+      choices: [{ index: 0, delta: { content: "Hello" }, finish_reason: null }],
+    };
+    const encoder = new TextEncoder();
+    let cancelled = false;
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify(chunk)}\n\n`));
+        // The stream stays open: without a cancel, the source would
+        // keep producing a response nobody reads.
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      body: stream,
+    } as any);
+
+    const gen = streamChatCompletion(
+      "key",
+      { model: "kimi-k2.6", messages: [], stream: true },
+      `${BASE_URL}/chat/completions`,
+    );
+    for await (const item of gen) {
+      expect(item.choices[0].delta.content).toBe("Hello");
+      break;
+    }
+
+    expect(cancelled).toBe(true);
+  });
 });

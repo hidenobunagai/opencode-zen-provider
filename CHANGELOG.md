@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.89] - 2026-12-12
+
+### Fixed
+
+- **SSE chunks sent as `data:` without a space are no longer silently dropped.** `streamChatCompletion` required lines to start with `"data: "`, but the SSE spec makes the space after the colon optional (and this extension's Anthropic streaming path already accepts both forms), so a gateway or CDN emitting `data:{...}` produced an apparently empty response. Both the main read loop and the final flush now share one `parseSseLine` helper that accepts either form, skips `[DONE]`, event and comment lines, and still counts malformed JSON payloads.
+- **An abandoned SSE stream is now cancelled instead of left open.** When the consumer stopped early, a request was cancelled, or the inactivity timeout fired, the reader lock was released but the underlying fetch stream was never cancelled, so the gateway kept sending a response nobody was reading. The reader is now cancelled before the lock is released (a no-op for a stream that already finished).
+
 ## [0.1.88] - 2026-12-12
 
 ### Added

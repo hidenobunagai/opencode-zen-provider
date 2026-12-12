@@ -284,6 +284,36 @@ export async function requestChatCompletion(
   return (await response.json()) as ZenChatCompletionResponse;
 }
 
+/**
+ * Parse one SSE line into a stream chunk, or return undefined when the
+ * line carries no chunk.
+ *
+ * The SSE spec (and the Anthropic streaming path in this extension,
+ * which already parses this way) makes the space after `data:` optional:
+ * a field is `data:` followed by an optional single space. Gateways and
+ * CDNs in front of the Zen API may emit either form, so requiring
+ * `"data: "` — the previous behavior — silently dropped every chunk a
+ * no-space gateway sent and the response appeared empty. Non-data lines
+ * (event names, comments, blank separators) and the `[DONE]` sentinel
+ * also return undefined; only a data payload that fails JSON parsing is
+ * reported through `onMalformed`.
+ */
+function parseSseLine(
+  line: string,
+  onMalformed: (data: string) => void,
+): ZenStreamResponse | undefined {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith("data:")) return undefined;
+  const data = trimmed.slice("data:".length).trim();
+  if (!data || data === "[DONE]") return undefined;
+  try {
+    return JSON.parse(data) as ZenStreamResponse;
+  } catch {
+    onMalformed(data);
+    return undefined;
+  }
+}
+
 export async function* streamChatCompletion(
   apiKey: string,
   requestBody: ZenChatRequest,
@@ -341,17 +371,11 @@ export async function* streamChatCompletion(
         buffer = lines.pop() ?? "";
 
         for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed.startsWith("data: ")) continue;
-          const data = trimmed.slice(6);
-          if (data === "[DONE]") continue;
-          try {
-            const parsed = JSON.parse(data) as ZenStreamResponse;
-            yield parsed;
-          } catch {
+          const parsed = parseSseLine(line, (data) => {
             malformedSseCount++;
             debugLog("streamChatCompletion", `Malformed SSE line: ${data.slice(0, 200)}`);
-          }
+          });
+          if (parsed) yield parsed;
         }
       } finally {
         if (timeoutId !== undefined) clearTimeout(timeoutId);
@@ -359,21 +383,17 @@ export async function* streamChatCompletion(
     }
 
     // Flush decoder internal state and process any remaining lines
+    // through the same parser, so a final chunk without a trailing
+    // newline is handled exactly like the chunks before it.
     const remaining = decoder.decode();
     buffer += remaining;
     const finalLines = buffer.split("\n");
     for (const line of finalLines) {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith("data: ")) continue;
-      const data = trimmed.slice(6);
-      if (data === "[DONE]") continue;
-      try {
-        const parsed = JSON.parse(data) as ZenStreamResponse;
-        yield parsed;
-      } catch {
+      const parsed = parseSseLine(line, (data) => {
         malformedSseCount++;
         debugLog("streamChatCompletion", `Malformed SSE line: ${data.slice(0, 200)}`);
-      }
+      });
+      if (parsed) yield parsed;
     }
 
     if (malformedSseCount >= MALFORMED_SSE_WARN_THRESHOLD) {
@@ -383,6 +403,16 @@ export async function* streamChatCompletion(
       );
     }
   } finally {
+    // Cancel the reader before releasing the lock: on an early exit
+    // (consumer break, cancellation, or the inactivity timeout above)
+    // releasing the lock alone leaves the underlying fetch stream open
+    // and the gateway keeps sending a response nobody is reading.
+    // Cancelling an already-finished stream is a no-op.
+    try {
+      await reader.cancel();
+    } catch {
+      // A failed cancel must not mask the stream's own outcome.
+    }
     reader.releaseLock();
   }
 }
