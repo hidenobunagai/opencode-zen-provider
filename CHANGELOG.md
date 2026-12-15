@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.90] - 2026-12-16
+
+### Added
+
+- **`deepseek-v4.1-flash-fast` joins the catalog because Zen now serves it.** `GET /zen/v1/models` on 2026-12-16 lists it, while Pi's `pi-ai@1.10.0` `opencode` catalog does not know it yet, so its metadata comes from models.dev's `opencode` provider: DeepSeek V4.1 Flash 1214 Fast (the December 14 update of DeepSeek V4.1 Flash, same canonical model as `deepseek-v4.1-flash` and `deepseek-v4.1-flash-ultra-fast`) runs on the chat-completions endpoint with a 1,000,000-token context, 384,000 max output, images and tool calling. The catalog entry (86 models), its row in `docs/models.md` and the README DeepSeek family line are updated.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `deepseek-v4.1-flash-fast` gets `low`, `high`, `max`, from the gateway's own published catalog (`GET /zen/v1/models` lists the effort values `low`/`high`/`max` plus a reasoning toggle) and models.dev, which agree with the sibling DeepSeek V4.1 Flash ids sharing its canonical model. Not probed: the paid model needs gateway credit.
+
 ## [0.1.89] - 2026-12-12
 
 ### Fixed

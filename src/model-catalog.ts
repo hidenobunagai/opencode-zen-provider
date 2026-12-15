@@ -1201,4 +1201,18 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     supportsThinking: true,
     supportedReasoningEfforts: ["low", "medium", "high", "xhigh", "max"],
   },
+  {
+    id: "deepseek-v4.1-flash-fast",
+    requestModelId: "deepseek-v4.1-flash-fast",
+    name: "DeepSeek V4.1 Flash 1214 Fast",
+    displayName: "DeepSeek V4.1 Flash 1214 Fast",
+    routeKind: "chat_completions",
+    apiFormat: "openai",
+    contextWindow: 1000000,
+    maxOutput: 384000,
+    supportsTools: true,
+    supportsVision: true,
+    supportsThinking: true,
+    supportedReasoningEfforts: ["low", "high", "max"],
+  },
 ];
