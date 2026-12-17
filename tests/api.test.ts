@@ -213,6 +213,92 @@ describe("fetchWithRetry", () => {
     expect(result).toEqual(response);
     expect(fetch).toHaveBeenCalledTimes(2);
   });
+
+  it("cancels the body of a retryable response before retrying", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    const response = {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 503,
+        statusText: "Service Unavailable",
+        headers: { get: () => null },
+        body: { cancel },
+      } as any)
+      .mockResolvedValueOnce(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(response);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("cancels the body of the final retryable response when retries are exhausted", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: { get: () => null },
+      body: { cancel },
+    } as any);
+
+    await expect(fetchWithRetry(`${BASE_URL}/models`, { method: "GET" })).rejects.toThrow(
+      "HTTP 429",
+    );
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(cancel).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not cancel the body of a response returned for an over-limit Retry-After", async () => {
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    const response = {
+      ok: false,
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: new Headers({ "retry-after": "3600" }),
+      body: { cancel },
+    } as any;
+    global.fetch = jest.fn().mockResolvedValue(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toBe(response);
+    expect(cancel).not.toHaveBeenCalled();
+  });
+
+  it("still retries when cancelling the discarded body fails", async () => {
+    jest.spyOn(Math, "random").mockReturnValue(0);
+    const cancel = jest.fn().mockRejectedValue(new Error("cancel failed"));
+    const response = {
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+    } as any;
+    global.fetch = jest
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 502,
+        statusText: "Bad Gateway",
+        headers: { get: () => null },
+        body: { cancel },
+      } as any)
+      .mockResolvedValueOnce(response);
+
+    const result = await fetchWithRetry(`${BASE_URL}/models`, { method: "GET" });
+    expect(result).toEqual(response);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("streamChatCompletion", () => {

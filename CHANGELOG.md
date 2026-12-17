@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.91] - 2026-12-17
+
+### Fixed
+
+- **Retryable responses are no longer discarded with their bodies unconsumed.** `fetchWithRetry` dropped every 429/502/503/504 response it retried — and the final one it gave up on — without reading or cancelling its body, so the underlying connection could not be reused for the next attempt and the socket stayed held until the body was garbage-collected or timed out. The loop now cancels a discarded response's body before the retry delay (and before throwing after the last attempt), swallowing cancel failures so they cannot mask the retry. A response returned to the caller because its `Retry-After` exceeds the limit is left untouched, since the caller still reads it.
+
 ## [0.1.90] - 2026-12-16
 
 ### Added
