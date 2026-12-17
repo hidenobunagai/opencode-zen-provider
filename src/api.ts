@@ -102,6 +102,28 @@ function sleepWithAbort(delay: number, signal?: AbortSignal | null): Promise<voi
   });
 }
 
+/**
+ * Release the body of a response this retry loop is about to discard.
+ *
+ * A retryable response (429/502/503/504) is never read by the caller:
+ * the loop either retries or, after the last attempt, throws. Leaving
+ * its body unconsumed keeps the underlying connection busy — the fetch
+ * implementation cannot reuse it for the next attempt and the socket
+ * stays held until the body is garbage-collected or times out.
+ * Cancelling the body frees the connection immediately, the same
+ * reason streamChatCompletion cancels its reader on an early exit.
+ * The one response that is NOT discarded here is the Retry-After
+ * overflow case, which is returned to the caller to read.
+ */
+async function discardResponseBody(response: Response): Promise<void> {
+  try {
+    await response.body?.cancel();
+  } catch {
+    // A failed cancel must not mask the retry: the connection is
+    // abandoned either way and the next attempt still proceeds.
+  }
+}
+
 export async function fetchWithRetry(
   url: string,
   init: RequestInit,
@@ -120,6 +142,7 @@ export async function fetchWithRetry(
         return response;
       }
 
+      await discardResponseBody(response);
       lastError = new Error(`HTTP ${response.status} ${response.statusText}`);
       if (i < retries - 1) {
         const delay = calculateRetryDelay(i, retryAfter);
