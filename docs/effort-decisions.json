@@ -54,6 +54,16 @@
     "source": "Gemini API docs, thinking page (ai.google.dev/gemini-api/docs/generate-content/thinking, now served at aistudio.google.com/docs/thinking): gemini-4-neon, like gemini-4-hydrogen, supports thinkingLevel low, medium, high (default) and xhigh; minimal is not supported on Gemini 4 models and thinking cannot be disabled for Gemini 4 Neon. models.dev provider opencode lists the same low/medium/high/xhigh effort values and serves it on the gateway's Google route (opencode.ai/inference/google/v1beta), like gemini-4-hydrogen. Not probed: the paid model needs gateway credit.",
     "decided": "2026-11-20"
   },
+  "gemini-helium": {
+    "efforts": ["minimal", "low", "medium", "high", "xhigh"],
+    "source": "Gemini API thinking docs (ai.google.dev/gemini-api/docs/generate-content/thinking, read through a web-search summary on 2026-12-20): gemini-helium supports thinkingLevel minimal, low, medium, high (default) and xhigh. The gateway's own published catalog (GET opencode.ai/zen/v1/models, read 2026-12-20) lists capabilities.reasoning effort minimal/low/medium/high/xhigh (default high), and models.dev provider opencode lists the same reasoning_options and routes it on the gateway's Google endpoint (opencode.ai/inference/google/v1beta); both agree with the vendor docs. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-20"
+  },
+  "glm-5.3-fast": {
+    "efforts": ["low", "high", "max"],
+    "source": "Z.ai GLM-5.3 API docs (read through a web-search summary on 2026-12-20): GLM-5.3 always reasons and takes reasoning_effort low | high | max (default max). The gateway's own published catalog (GET opencode.ai/zen/v1/models, read 2026-12-20) lists glm-5.3-fast under canonical_id zhipuai/glm-5.3 with the same canonical model as glm-5.3 (effort low/high/max), and models.dev provider opencode lists the same reasoning_options on the chat-completions endpoint. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-20"
+  },
   "gpt-6.2-astra": {
     "efforts": ["low", "medium", "high", "xhigh", "max"],
     "source": "OpenAI API docs: the GPT-6.2 Astra model page (developers.openai.com/api/docs/models/gpt-6.2-astra) and the reasoning guide (developers.openai.com/api/docs/guides/reasoning) say GPT-6.2 Astra and GPT-6.2 Sol reject reasoning effort none with HTTP 400, and the GPT-6.2 latest-model guide (developers.openai.com/api/docs/guides/latest-model) tells callers using none or minimal to use low instead, so low is the floor. models.dev provider opencode, the gateway's own published mapping, lists reasoning_options effort low/medium/high/xhigh/max on the Responses route, matching the GPT-6.1 Sol ladder (low..max, no none/minimal). Not probed: the paid model needs gateway credit.",
@@ -84,6 +94,11 @@
     "source": "Moonshot Kimi API docs (platform.kimi.ai/docs/guide/use-reasoning-effort): kimi-k3.1-pro always reasons and takes top-level reasoning_effort \"low\" | \"high\" | \"max\" (default \"max\"); matches models.dev reasoning_options effort values. Zen gateway not probed (free-tier probes return FreeUsageLimitError from the VM).",
     "decided": "2026-11-25"
   },
+  "kimi-k3.1-pro-fast": {
+    "efforts": ["low", "high", "max"],
+    "source": "Moonshot Kimi API docs (platform.kimi.ai/docs/guide/use-reasoning-effort): kimi-k3.1-pro always reasons and takes top-level reasoning_effort low | high | max (default max). The gateway's own published catalog (GET opencode.ai/zen/v1/models, read 2026-12-20) lists kimi-k3.1-pro-fast under canonical_id moonshotai/kimi-k3.1-pro with capabilities.reasoning effort low/high/max (default max), the same ladder as the kimi-k3.1-pro decision, and models.dev provider opencode lists the same reasoning_options. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-20"
+  },
   "mimo-v2.6-flash-free": {
     "efforts": ["low", "medium", "high"],
     "source": "Xiaomi MiMo Responses API reference (mimo.mi.com/docs/en-US/api/chat/responses): reasoning.effort lists none/minimal/low/medium/high/xhigh/max/ultra, with minimal mapped to low and xhigh/max/ultra mapped to high. The page also states intensity is not differentiated yet (none disables, every other level enables), but low/medium/high are all accepted values, so they are the rungs this gateway can send. Corrects the empty ladder recorded earlier from reading only the chat-completions and anthropic pages, which document thinking.enabled|disabled and no effort at all.",
@@ -108,6 +123,11 @@
     "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
     "source": "Meta Model API docs: the Muse Ember page (dev.meta.ai/docs/muse-ember) gives reasoning effort 'minimal' to 'max' (default 'max') on the Responses, Chat Completions and Messages endpoints, and the reasoning page (dev.meta.ai/docs/reasoning) lists minimal/low/medium/high/xhigh/max, with 'max' supported by muse-ember-1.0 and 'none' returning HTTP 400 for the Muse models. models.dev provider opencode lists the same minimal..max effort values on the OpenAI-compatible endpoint. Not probed: the paid model needs gateway credit.",
     "decided": "2026-11-10"
+  },
+  "muse-ember-1.1": {
+    "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+    "source": "Meta Model API docs for Muse Ember (dev.meta.ai/docs/muse-ember and dev.meta.ai/docs/reasoning, as recorded for the muse-ember-1.0 and muse-ember-1.1-free decisions): reasoning_effort minimal/low/medium/high/xhigh/max (default 'max'), and 'none' returns HTTP 400 for the Muse models. The gateway's own published catalog (GET opencode.ai/zen/v1/models, read 2026-12-20) and models.dev provider opencode list the same minimal..max effort values for muse-ember-1.1. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-20"
   },
   "muse-ember-1.1-free": {
     "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],

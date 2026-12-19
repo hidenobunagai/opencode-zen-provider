@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.92] - 2026-12-20
+
+### Added
+
+- **`gemini-helium`, `glm-5.3-fast`, `kimi-k3.1-pro-fast` and `muse-ember-1.1` join the catalog because Zen now serves them.** `GET /zen/v1/models` on 2026-12-20 lists all four, while Pi's `pi-ai@1.10.0` `opencode` catalog does not know them yet, so their metadata comes from models.dev's `opencode` provider: Gemini Helium (Google's fast model on the gateway's Google route, 1,048,576 context, 65,536 max output, images and tools), GLM-5.3 Fast (chat completions, 1,000,000 context, 131,072 max output, text only), Kimi K3.1 Pro Fast (chat completions, 1,048,576 context and output, images) and Muse Ember 1.1 (Responses API, 1,048,576 context, 270,000 max output, images). The catalog (about 90 models), the rows in `docs/models.md` and the README family lines are updated; no catalog entry is retired. This is the whole content of this release: there were no unreleased commits since 0.1.91.
+- **Their thinking ladders are recorded in `docs/effort-decisions.json`.** `gemini-helium` gets `minimal`, `low`, `medium`, `high`, `xhigh` (Gemini API thinking levels, default `high`); `glm-5.3-fast` gets `low`, `high`, `max` (Z.ai GLM-5.3 `reasoning_effort`, always on, default `max`); `kimi-k3.1-pro-fast` gets `low`, `high`, `max` (Moonshot `reasoning_effort`, default `max`, the same as `kimi-k3.1-pro`); `muse-ember-1.1` gets `minimal` through `max` (Meta Muse Ember `reasoning_effort`, the same as `muse-ember-1.0`). Each agrees with the gateway's own published catalog and models.dev. Not probed: the paid models need gateway credit.
+
 ## [0.1.91] - 2026-12-17
 
 ### Fixed
