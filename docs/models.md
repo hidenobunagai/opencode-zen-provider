@@ -115,6 +115,7 @@ rather than the table.
 | Grok 4.6 | 500,000 | 500,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | Responses |
 | Grok 4.7 | 500,000 | 500,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | Responses |
 | Grok Build 0.1 | 256,000 | 256,000 | ✓ | ✓ | ✗ | Responses |
+| Hy4 | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`high`) | OpenAI |
 | Hy4 flash Free | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`high`) | OpenAI |
 | Iceman Free | 262,144 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
 | Kimi K3 | 1,048,576 | 1,048,576 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
@@ -124,6 +125,7 @@ rather than the table.
 | MiniMax-M2.5 | 204,800 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
 | MiniMax-M2.7 | 204,800 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
 | MiniMax M3 | 512,000 | 128,000 | ✓ | ✓ | ✗ | OpenAI |
+| MiniMax M3.1 Flash | 1,000,000 | 524,288 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | OpenAI |
 | Mistral Large 4 | 524,288 | 262,144 | ✓ | ✓ | ✓ (`high`) | OpenAI |
 | Muse Ember 1.0 | 1,048,576 | 270,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
 | Muse Ember 1.1 | 1,048,576 | 270,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
@@ -132,6 +134,7 @@ rather than the table.
 | Muse Spark 1.3 | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | Responses |
 | Muse Wonder | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
 | Nemotron 3.5 Lightning Free | 262,144 | 262,144 | ✗ | ✗ | ✗ | OpenAI |
+| Nemotron 3.5 Super VL | 262,144 | 262,144 | ✓ | ✓ | ✗ | OpenAI |
 | Nemotron 3.5 Super VL Free | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | OpenAI |
 | Qwen3.5 Plus | 262,144 | 65,536 | ✓ | ✓ | ✗ | Anthropic |
 | Qwen3.6 Plus | 262,144 | 65,536 | ✓ | ✓ | ✗ | Anthropic |

@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.93] - 2026-12-21
+
+### Added
+
+- **`hy4`, `minimax-m3.1-flash` and `nemotron-3.5-super-vl` join the catalog because Zen now serves them.** `GET /zen/v1/models` on 2026-12-21 lists all three, while Pi's `pi-ai@1.10.0` `opencode` catalog does not know them yet, so their metadata comes from models.dev's `opencode` provider: Hy4 (Tencent's multimodal agent model, the paid sibling of `hy4-flash-free`, 1,048,576 context, 65,536 max output, images and tools), MiniMax M3.1 Flash (1,000,000 context, 524,288 max output, images and tools) and Nemotron 3.5 Super VL (NVIDIA's vision-language model, the paid sibling of `nemotron-3.5-super-vl-free`, 262,144 context and max output, images and tools). All three run on the chat-completions endpoint. The catalog entries (92 models), their rows in `docs/models.md` and the README MiniMax and Others family lines are updated. This release carries no other commits: there were no unreleased commits since 0.1.92.
+- **Their thinking ladders are recorded in `docs/effort-decisions.json`.** `hy4` gets `high` only (Tencent TokenHub `reasoning_effort` supports `high` and `no_think`; `no_think` turns reasoning off, so it is not a picker rung, the same decision as `hy4-flash-free`, even though the gateway lists it as `none`); `minimax-m3.1-flash` gets `low`, `medium`, `high`, `xhigh`, `max` (MiniMax `reasoning_effort`, default `max`, reasoning cannot be switched off); `nemotron-3.5-super-vl` gets no ladder (NVIDIA documents only the `enable_thinking` switch, and the gateway publishes only a toggle for the paid id, so it is cataloged with `supportsThinking: false` like `minimax-m3`; the ladder of the free id does not carry over). Each agrees with the gateway's own published catalog and models.dev. Not probed: the paid models need gateway credit.
+
 ## [0.1.92] - 2026-12-20
 
 ### Added
