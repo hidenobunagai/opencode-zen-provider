@@ -170,20 +170,12 @@
     "decided": "2026-12-05"
   },
   "hy4": {
-    "efforts": [
-      "high"
-    ],
+    "efforts": ["high"],
     "source": "Tencent Cloud TokenHub deep-thinking docs (cloud.tencent.com/document/product/1823/131208): hy4-flash, hy4 and hy4-preview take reasoning_effort 'default high; supports high, no_think', and thinking.type enabled|disabled (default enabled). no_think turns reasoning off, so it is not a picker rung, which leaves high as the only rung (the same decision as hy4-flash-free). The gateway publishes effort none/high: GET /zen/v1/models capabilities.reasoning.effort on 2026-12-21, and models.dev provider opencode reasoning_options on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1); none is the no_think switch under the gateway's name. Pi's opencode catalog does not carry the model yet. Not probed: the paid model needs gateway credit.",
     "decided": "2026-12-21"
   },
   "minimax-m3.1-flash": {
-    "efforts": [
-      "low",
-      "medium",
-      "high",
-      "xhigh",
-      "max"
-    ],
+    "efforts": ["low", "medium", "high", "xhigh", "max"],
     "source": "MiniMax API docs (platform.minimax.io/docs/api-reference/text-openai-api): reasoning_effort is effective for MiniMax-M3.1-Flash and takes low, medium, high, xhigh, max (default max); reasoning cannot be switched off, so the ladder has no off rung. The gateway publishes the same ladder: GET /zen/v1/models capabilities.reasoning.effort = low/medium/high/xhigh/max on 2026-12-21, and models.dev provider opencode reasoning_options effort low/medium/high/xhigh/max on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1). Pi's opencode catalog does not carry the model yet. Not probed: the paid model needs gateway credit.",
     "decided": "2026-12-21"
   },
