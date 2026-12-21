@@ -63,9 +63,11 @@ rather than the table.
 | Claude Opus 4.8 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
 | Claude Opus 5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
 | Claude Opus 5.5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
+| Claude Opus 5.6 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Anthropic |
 | Claude Sonnet 4.6 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`max`) | Anthropic |
 | Claude Sonnet 5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
 | Claude Sonnet 5.5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
+| Claude Sonnet 5.6 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Anthropic |
 | DeepSeek V4 Pro | 1,000,000 | 384,000 | ✗ | ✓ | ✓ (`high,max`) | OpenAI |
 | DeepSeek V4.1 Flash | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | DeepSeek V4.1 Flash 1214 Fast | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |

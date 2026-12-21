@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.94] - 2026-12-22
+
+### Added
+
+- **`claude-opus-5-6` and `claude-sonnet-5-6` join the catalog because Zen now serves them.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-22 list both (146 ids), while Pi's `pi-ai@1.10.0` `opencode` catalog does not know them yet, so their metadata comes from models.dev's `opencode` provider: Claude Opus 5.6 (for long-running agentic coding and knowledge work) and Claude Sonnet 5.6 (for fast well-scoped coding, agent, and enterprise workloads). Both run on the Anthropic Messages endpoint with a 1,000,000-token context window, 128,000 max output, images and tool calling. The catalog entries (94 models), their rows in `docs/models.md` and the README Anthropic family line (`Opus 4.5–5.6, Sonnet 4.6–5.6`) are updated; no catalog entry is retired.
+- **Their thinking ladders are recorded in `docs/effort-decisions.json`.** Both `claude-opus-5-6` and `claude-sonnet-5-6` get `low`, `medium`, `high`, `xhigh`, `max`, from Anthropic's effort documentation (`platform.claude.com/docs/en/build-with-claude/effort`, default `medium`, adaptive thinking always on), which agrees with the gateway's own published effort list (`GET /zen/v1/models` and models.dev). Not probed: the paid models need gateway credit.
+
+### Changed
+
+- **Formatting cleanup.** Includes a preceding style commit (`534caf3`) that formatted `docs/effort-decisions.json` with `oxfmt`; no other unreleased changes ride along since 0.1.93.
+
 ## [0.1.93] - 2026-12-21
 
 ### Added

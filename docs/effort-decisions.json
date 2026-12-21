@@ -24,6 +24,16 @@
     "source": "Anthropic Effort docs: 'On Claude Opus 4.5, the only extended-thinking-only model that supports effort'; the level table gates max/xhigh per model and leaves low/medium/high for Opus 4.5. models.dev provider opencode independently lists low/medium/high for this id.",
     "decided": "2026-10-21"
   },
+  "claude-opus-5-6": {
+    "efforts": ["low", "medium", "high", "xhigh", "max"],
+    "source": "Anthropic effort docs (platform.claude.com/docs/en/build-with-claude/effort, read 2026-12-22): 'Claude Opus 5.6 supports all five effort levels' (low, medium, high, xhigh, max; API default medium, adaptive thinking always on). The gateway agrees: GET opencode.ai/zen/v1/models (three consecutive reads on 2026-12-22) publishes capabilities.reasoning.effort low/medium/high/xhigh/max on the Anthropic Messages endpoint (opencode.ai/inference/anthropic/v1), and models.dev provider opencode lists the same reasoning_options. Pi's opencode catalog does not carry the model yet. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-22"
+  },
+  "claude-sonnet-5-6": {
+    "efforts": ["low", "medium", "high", "xhigh", "max"],
+    "source": "Anthropic effort docs (platform.claude.com/docs/en/build-with-claude/effort, read 2026-12-22): 'Claude Sonnet 5.6 supports all five effort levels' (low, medium, high, xhigh, max; API default medium, adaptive thinking always on). The gateway agrees: GET opencode.ai/zen/v1/models (three consecutive reads on 2026-12-22) publishes capabilities.reasoning.effort low/medium/high/xhigh/max on the Anthropic Messages endpoint (opencode.ai/inference/anthropic/v1), and models.dev provider opencode lists the same reasoning_options. Pi's opencode catalog does not carry the model yet. Not probed: the paid model needs gateway credit.",
+    "decided": "2026-12-22"
+  },
   "deepseek-v4.1-flash-ultra-fast": {
     "efforts": ["low", "high", "max"],
     "source": "The gateway's own published catalog: GET opencode.ai/zen/v1/models (read 3 times on 2026-12-08) lists capabilities.reasoning toggle plus effort low/high/max for deepseek-v4.1-flash-ultra-fast on the OpenAI-compatible chat-completions endpoint (reasoning_field reasoning_content), and models.dev provider opencode lists the same reasoning_options. It shares canonical_id deepseek/deepseek-v4.1-flash-1017 with deepseek-v4.1-flash, whose ladder is also low/high/max, so the two agree. Not probed: the paid model needs gateway credit.",
