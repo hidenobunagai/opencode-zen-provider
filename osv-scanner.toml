@@ -48,3 +48,7 @@ reason = "Dev-only: css-what 6.2.2 comes from @vscode/vsce via cheerio -> cheeri
 [[IgnoredVulns]]
 id = "GHSA-9j36-46c5-8qff"
 reason = "Dev-only: css-what 6.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in css-what 8.1.0, outside the ^6 range cheerio-select and css-select declare"
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+reason = "Dev-only: parse5 7.3.0 comes from @vscode/vsce via cheerio -> parse5 / parse5-htmlparser2-tree-adapter / parse5-parser-stream (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in parse5 8.1.1, outside the ^7 range cheerio and its parse5 adapters declare"
