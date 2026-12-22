@@ -2,7 +2,11 @@
 import * as vscode from "vscode";
 import { convertMessagesToAnthropic, convertToolsToAnthropic } from "../anthropic-conversion";
 import { fetchWithRetry, resolveApiEndpoint } from "../api";
-import { MAX_STREAM_RETRIES, REASONING_CONTENT_WORKAROUND_MODELS } from "../constants";
+import {
+  MAX_STREAM_RETRIES,
+  REASONING_CONTENT_WORKAROUND_MODELS,
+  SSE_CHUNK_TIMEOUT_MS,
+} from "../constants";
 import { buildProviderIdentityGuidance, sanitizeSystemPromptForModel } from "../guidance";
 import type { ZenModelInfo } from "../model-catalog";
 import { convertTools } from "../openai-conversion";
@@ -330,7 +334,32 @@ async function processAnthropicStreamingResponse(
 
   try {
     while (!token.isCancellationRequested) {
-      const { done, value } = await reader.read();
+      // Race reader.read() against a timeout to prevent indefinite hang,
+      // mirroring streamChatCompletion in api.ts: the Anthropic path had
+      // no inactivity guard, so a gateway that stopped sending mid-stream
+      // left Copilot Chat spinning until the user cancelled manually.
+      // The timer is cleared as soon as the read settles to avoid leaks.
+      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      let readResult: Awaited<ReturnType<typeof reader.read>>;
+      try {
+        readResult = await Promise.race([
+          reader.read(),
+          new Promise<never>((_, reject) => {
+            timeoutId = setTimeout(
+              () =>
+                reject(
+                  new Error(
+                    `SSE stream timed out after ${SSE_CHUNK_TIMEOUT_MS / 1000}s of inactivity`,
+                  ),
+                ),
+              SSE_CHUNK_TIMEOUT_MS,
+            );
+          }),
+        ]);
+      } finally {
+        if (timeoutId !== undefined) clearTimeout(timeoutId);
+      }
+      const { done, value } = readResult;
       if (done) break;
 
       buffer += decoder.decode(value, { stream: true });
@@ -514,6 +543,17 @@ async function processAnthropicStreamingResponse(
     }
     throw err;
   } finally {
+    // Cancel the reader before releasing the lock, mirroring
+    // streamChatCompletion: on an early exit (cancellation or the
+    // inactivity timeout above) releasing the lock alone leaves the
+    // underlying fetch stream open and the gateway keeps sending a
+    // response nobody is reading. Cancelling an already-finished
+    // stream is a no-op.
+    try {
+      await reader.cancel();
+    } catch {
+      // A failed cancel must not mask the stream's own outcome.
+    }
     reader.releaseLock();
   }
 }

@@ -1,5 +1,15 @@
 # Change Log
 
+## [0.1.95] - 2026-12-23
+
+### Changed
+
+- **CI OSV supply-chain scan ignores five dev-only domutils advisories until 2027-01-22** (GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w). domutils 3.2.2 is reached only as a transitive packaging dependency through @vscode/vsce (cheerio), the fix exists only in domutils 4.1.0 outside the ^3 ranges its dependents declare, and the extension ships no runtime dependencies. These advisories are unrelated to this release's code change; they failed the 0.1.95 pull request's OSV step and are handled under the timed-ignore route.
+
+### Fixed
+
+- **A stalled Anthropic stream no longer hangs forever, and an abandoned one is now cancelled.** `processAnthropicStreamingResponse` awaited `reader.read()` with no inactivity timeout and released the reader lock without cancelling the stream - the two gaps `streamChatCompletion` (the OpenAI path) already closed in 0.1.89. A gateway that stopped sending mid-response on the `/messages` route (Claude and DeepSeek models) left Copilot Chat spinning until manual cancellation, and an early exit left the gateway sending a response nobody was reading. Each read now races the same 60-second `SSE_CHUNK_TIMEOUT_MS` guard used by the OpenAI path, and the reader is cancelled before its lock is released, swallowing cancel failures so they cannot mask the stream outcome.
+
 ## [0.1.94] - 2026-12-22
 
 ### Added

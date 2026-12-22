@@ -642,3 +642,72 @@ describe("handleAnthropicRequest — OpenAI-style chunks on the messages endpoin
     expect(progress.report).not.toHaveBeenCalled();
   });
 });
+
+describe("handleAnthropicRequest — stream inactivity and cancellation", () => {
+  let progress: { report: jest.Mock };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    resolveApiEndpointMock.mockReturnValue("https://opencode.ai/zen/v1/messages");
+    progress = { report: jest.fn() };
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  function mockBody(reader: Record<string, unknown>) {
+    return {
+      getReader: () => reader,
+    } as unknown as ReadableStream<Uint8Array>;
+  }
+
+  it("times out when the stream stops sending and cancels the reader", async () => {
+    jest.useFakeTimers();
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    const body = mockBody({
+      read: jest.fn(() => new Promise(() => {})),
+      cancel,
+      releaseLock: jest.fn(),
+    });
+    fetchWithRetryMock.mockResolvedValue({ ok: true, status: 200, statusText: "OK", body });
+
+    // deepseek-v4-pro is a reasoning-workaround model, so maxRetries is 1
+    // and the timeout error surfaces without a retry delay in between.
+    const promise = handleAnthropicRequest(baseParams(progress, { modelId: "deepseek-v4-pro" }));
+    const assertion = expect(promise).rejects.toThrow(
+      "SSE stream timed out after 60s of inactivity",
+    );
+    await jest.advanceTimersByTimeAsync(60000);
+    await assertion;
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("cancels the underlying stream when a read fails", async () => {
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    const body = mockBody({
+      read: jest.fn().mockRejectedValue(new Error("boom")),
+      cancel,
+      releaseLock: jest.fn(),
+    });
+    fetchWithRetryMock.mockResolvedValue({ ok: true, status: 200, statusText: "OK", body });
+
+    await expect(
+      handleAnthropicRequest(baseParams(progress, { modelId: "deepseek-v4-pro" })),
+    ).rejects.toThrow("boom");
+    expect(cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("still completes normally when the stream ends on its own", async () => {
+    fetchWithRetryMock.mockResolvedValue(
+      okResponse([
+        'data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello"}}',
+        'data: {"type":"message_stop"}',
+      ]),
+    );
+
+    await handleAnthropicRequest(baseParams(progress));
+
+    expect(reportedText(progress)).toContain("Hello");
+  });
+});
