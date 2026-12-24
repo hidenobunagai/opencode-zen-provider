@@ -143,7 +143,6 @@ rather than the table.
 | Qwen3.8 Flash | 1,000,000 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | Anthropic |
 | Qwen3.8 Max | 262,144 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | OpenAI |
 | Qwen3.8 Omni Flash | 1,000,000 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | OpenAI |
-| SubQ Savant 1.4 Free | 4,194,304 | 4,194,304 | ✓ | ✓ | ✓ (`low,high,max`) | Responses |
 
 Family notes (the table above cannot carry them, so they live here):
 
@@ -169,7 +168,7 @@ reports any difference in either direction as drift, and `sync:pi:write` retires
 dropped and appends what it added.
 
 Currently unserved, and therefore absent: `claude-opus-4-1`, `ling-3.0-flash-free`,
-`north-mini-code-free`, `hy3-free`, `laguna-s-2.1-free`, `x-preview-f-free`.
+`north-mini-code-free`, `hy3-free`, `laguna-s-2.1-free`, `x-preview-f-free`, `subq-savant-1.4-free`.
 
 > **Why the earlier list here was wrong.** Until 2026-10-21 this section named the Claude,
 > Gemini 3.1 Pro / 3.5 Flash, GPT-5.x, GLM-5/5.1, Kimi K2.5–K2.7 Code, MiniMax M2.5/M2.7 and

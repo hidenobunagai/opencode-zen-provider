@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.96] - 2026-12-25
+
+### Removed
+
+- **`subq-savant-1.4-free` is retired because Zen no longer serves it.** Three consecutive reads of `GET /zen/v1/models` on 2026-12-25 (145 ids) no longer list it, so the catalog entry, its `docs/models.md` row, its decision in `docs/effort-decisions.json`, its mention in the README free-tier list and the catalog count (now 93 models) are updated, and the id moves to the "Currently unserved" list in `docs/models.md`. Pi's `pi-ai@1.11.0` `opencode` catalog (101 models) has no differences, and no unreleased commits ride along in this version since 0.1.95.
+
 ## [0.1.95] - 2026-12-23
 
 ### Changed
