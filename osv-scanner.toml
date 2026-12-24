@@ -77,3 +77,8 @@ reason = "Dev-only: domutils 3.2.2 comes from @vscode/vsce via cheerio -> cheeri
 id = "GHSA-qx47-vpjg-465w"
 ignoreUntil = 2027-01-22
 reason = "Dev-only: domutils 3.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select / htmlparser2 (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in domutils 4.1.0, outside the ^3 ranges cheerio and its adapters declare"
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-01-22
+reason = "Dev-only: domutils 3.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select / htmlparser2 (packaging tool, not shipped in the extension, which has no runtime dependencies); the advisory concerns getFeed() on untrusted RSS/Atom input, which the extension never calls; the fix exists only in domutils 4.1.0, outside the ^3 ranges cheerio and its adapters declare"
