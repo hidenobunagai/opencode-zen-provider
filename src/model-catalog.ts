@@ -906,7 +906,7 @@ export const ZEN_MODEL_CATALOG: ZenModelInfo[] = [
     contextWindow: 1048576,
     maxOutput: 131072,
     supportsTools: true,
-    supportsVision: true,
+    supportsVision: false,
     supportsThinking: true,
     supportedReasoningEfforts: ["minimal", "low", "medium", "high", "xhigh"],
   },

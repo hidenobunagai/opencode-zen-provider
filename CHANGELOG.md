@@ -1,5 +1,12 @@
 # Change Log
 
+## [0.1.97] - 2026-12-26
+
+### Changed
+
+- **`nemotron-3.5-super-vl-free` no longer advertises image input.** Pi's `pi-ai@1.12.0` `opencode` catalog (102 models) now lists the free tier as text-only, so `supportsVision` flips from true to false in the catalog and the Vision cell in `docs/models.md` changes from ✓ to ✗. Image attachments for this model now take the existing non-vision route (switch to a vision-capable fallback model or delegate to the image-analysis tool). Tools, thinking and the `minimal..xhigh` effort ladder are unchanged (its decision in `docs/effort-decisions.json` still stands), and no catalog entry is added or retired.
+- **Unreleased commit shipped with this version.** `3313dfe` adds an OSV scanner timed-ignore (until 2027-01-22) for the dev-only domutils `getFeed` advisory GHSA-67qx-9g9r-35qr, reached only through @vscode/vsce; it is CI configuration only and changes no extension code.
+
 ## [0.1.96] - 2026-12-25
 
 ### Removed

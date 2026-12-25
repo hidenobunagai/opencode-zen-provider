@@ -137,7 +137,7 @@ rather than the table.
 | Muse Wonder | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh,max`) | Responses |
 | Nemotron 3.5 Lightning Free | 262,144 | 262,144 | ✗ | ✗ | ✗ | OpenAI |
 | Nemotron 3.5 Super VL | 262,144 | 262,144 | ✓ | ✓ | ✗ | OpenAI |
-| Nemotron 3.5 Super VL Free | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | OpenAI |
+| Nemotron 3.5 Super VL Free | 1,048,576 | 131,072 | ✗ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | OpenAI |
 | Qwen3.5 Plus | 262,144 | 65,536 | ✓ | ✓ | ✗ | Anthropic |
 | Qwen3.6 Plus | 262,144 | 65,536 | ✓ | ✓ | ✗ | Anthropic |
 | Qwen3.8 Flash | 1,000,000 | 131,072 | ✓ | ✓ | ✓ (`low,medium,xhigh`) | Anthropic |
