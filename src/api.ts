@@ -227,8 +227,54 @@ async function createChatCompletionResponse(
   }
 }
 
+/**
+ * Read a non-streaming response body with a timeout.
+ *
+ * createChatCompletionResponse clears its REQUEST_TIMEOUT_MS timer as
+ * soon as fetchWithRetry returns, which is when the response headers
+ * arrive — so the body reads below (response.json() for a completion,
+ * response.text() for an error) previously ran with no timeout at all.
+ * A gateway that sends headers and then stalls the body hung the
+ * non-streaming path forever; the vision image-analysis fallback
+ * (ZenMcpClient.analyzeImage) uses that path, so it could hang
+ * indefinitely too. The streaming paths already guard every read with
+ * an inactivity timeout (0.1.89 / 0.1.95); this is the same guard for
+ * the remaining unguarded reads. On timeout the body is cancelled so
+ * the underlying connection is released instead of being left with a
+ * read nobody will ever finish, swallowing cancel failures so they
+ * cannot mask the timeout error.
+ */
+async function readResponseBodyWithTimeout<T>(
+  response: Response,
+  read: () => Promise<T>,
+): Promise<T> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      read(),
+      new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error(`Response body timed out after ${REQUEST_TIMEOUT_MS / 1000}s`)),
+          REQUEST_TIMEOUT_MS,
+        );
+      }),
+    ]);
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("Response body timed out")) {
+      try {
+        await response.body?.cancel();
+      } catch {
+        // A failed cancel must not mask the timeout error.
+      }
+    }
+    throw error;
+  } finally {
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
+  }
+}
+
 async function throwChatCompletionError(response: Response): Promise<never> {
-  const rawBody = await response.text();
+  const rawBody = await readResponseBodyWithTimeout(response, () => response.text());
   let detail = "";
 
   // Parse response body for structured error info
@@ -304,7 +350,9 @@ export async function requestChatCompletion(
   if (!response.ok) {
     await throwChatCompletionError(response);
   }
-  return (await response.json()) as ZenChatCompletionResponse;
+  return (await readResponseBodyWithTimeout(response, () =>
+    response.json(),
+  )) as ZenChatCompletionResponse;
 }
 
 /**

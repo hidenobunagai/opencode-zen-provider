@@ -1,5 +1,5 @@
-import { fetchWithRetry, streamChatCompletion } from "../src/api";
-import { BASE_URL } from "../src/constants";
+import { fetchWithRetry, requestChatCompletion, streamChatCompletion } from "../src/api";
+import { BASE_URL, REQUEST_TIMEOUT_MS } from "../src/constants";
 import { ZenStreamResponse } from "../src/types";
 
 describe("fetchWithRetry", () => {
@@ -298,6 +298,101 @@ describe("fetchWithRetry", () => {
     expect(result).toEqual(response);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("requestChatCompletion", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("returns the parsed JSON body on success", async () => {
+    const payload = { id: "1", choices: [{ message: { content: "Hello" } }] };
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+      json: async () => payload,
+    } as any);
+
+    const result = await requestChatCompletion(
+      "key",
+      { model: "kimi-k2.6", messages: [] },
+      `${BASE_URL}/chat/completions`,
+    );
+    expect(result).toEqual(payload);
+  });
+
+  it("times out when the success body stalls after the headers arrive", async () => {
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      statusText: "OK",
+      headers: new Headers(),
+      body: { cancel },
+      json: () => new Promise(() => {}),
+    } as any);
+    jest.useFakeTimers();
+
+    try {
+      const outcome = requestChatCompletion(
+        "key",
+        { model: "kimi-k2.6", messages: [] },
+        `${BASE_URL}/chat/completions`,
+      ).then(
+        () => ({ status: "resolved" as const }),
+        (error: unknown) => ({ status: "rejected" as const, error }),
+      );
+
+      await jest.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      const result = await outcome;
+      expect(result.status).toBe("rejected");
+      if (result.status === "rejected") {
+        expect(result.error).toBeInstanceOf(Error);
+        expect((result.error as Error).message).toContain("Response body timed out");
+      }
+      expect(cancel).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.clearAllTimers();
+      jest.useRealTimers();
+    }
+  });
+
+  it("times out when an error body stalls after the headers arrive", async () => {
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 500,
+      statusText: "Internal Server Error",
+      headers: new Headers(),
+      body: { cancel },
+      text: () => new Promise(() => {}),
+    } as any);
+    jest.useFakeTimers();
+
+    try {
+      const outcome = requestChatCompletion(
+        "key",
+        { model: "kimi-k2.6", messages: [] },
+        `${BASE_URL}/chat/completions`,
+      ).then(
+        () => ({ status: "resolved" as const }),
+        (error: unknown) => ({ status: "rejected" as const, error }),
+      );
+
+      await jest.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      const result = await outcome;
+      expect(result.status).toBe("rejected");
+      if (result.status === "rejected") {
+        expect((result.error as Error).message).toContain("Response body timed out");
+      }
+      expect(cancel).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.clearAllTimers();
+      jest.useRealTimers();
+    }
   });
 });
 

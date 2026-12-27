@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.98] - 2026-12-28
+
+### Fixed
+
+- **A stalled non-streaming response body no longer hangs forever.** `createChatCompletionResponse` cleared its 60-second `REQUEST_TIMEOUT_MS` timer as soon as the response headers arrived, so the body reads that followed — `response.json()` in `requestChatCompletion` and `response.text()` in `throwChatCompletionError` — ran with no timeout at all. A gateway that sent headers and then stalled the body left the non-streaming path (including the vision image-analysis fallback, `ZenMcpClient.analyzeImage`) hanging until manual cancellation. Both reads now race the same 60-second timeout through a shared helper that cancels the body on timeout, so the connection is released instead of being left with a read nobody will finish; cancel failures are swallowed so they cannot mask the timeout error. The streaming paths already guard every read this way (0.1.89 / 0.1.95) and are unchanged.
+
 ## [0.1.97] - 2026-12-26
 
 ### Changed
