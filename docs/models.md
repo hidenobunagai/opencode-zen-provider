@@ -68,6 +68,7 @@ rather than the table.
 | Claude Sonnet 5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
 | Claude Sonnet 5.5 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`xhigh,max`) | Anthropic |
 | Claude Sonnet 5.6 | 1,000,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | Anthropic |
+| Crux-Alpha Free | 1,048,576 | 131,072 | ✓ | ✓ | ✓ (`low,medium,high,xhigh,max`) | OpenAI |
 | DeepSeek V4 Pro | 1,000,000 | 384,000 | ✗ | ✓ | ✓ (`high,max`) | OpenAI |
 | DeepSeek V4.1 Flash | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | DeepSeek V4.1 Flash 1214 Fast | 1,000,000 | 384,000 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
@@ -85,7 +86,6 @@ rather than the table.
 | Gemini 4 Neon | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`low,medium,high,xhigh`) | OpenAI |
 | Gemini Helium | 1,048,576 | 65,536 | ✓ | ✓ | ✓ (`minimal,low,medium,high,xhigh`) | OpenAI |
 | GLM-5.3 | 1,000,000 | 131,072 | ✗ | ✓ | ✓ (`low,high,max`) | OpenAI |
-| GLM-5.3 Fast | 1,000,000 | 131,072 | ✗ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | GLM-5.3-Flash | 1,000,000 | 131,072 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | GPT-5 | 400,000 | 128,000 | ✓ | ✓ | ✓ (`minimal,low,medium,high`) | Responses |
 | GPT-5 Codex | 400,000 | 128,000 | ✓ | ✓ | ✓ (`low,medium,high`) | Responses |
@@ -122,7 +122,6 @@ rather than the table.
 | Iceman Free | 262,144 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
 | Kimi K3 | 1,048,576 | 1,048,576 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | Kimi K3.1 Pro | 1,048,576 | 1,048,576 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
-| Kimi K3.1 Pro Fast | 1,048,576 | 1,048,576 | ✓ | ✓ | ✓ (`low,high,max`) | OpenAI |
 | MiMo-V2.6-Flash Free | 200,000 | 32,000 | ✓ | ✓ | ✓ (`low,medium,high`) | OpenAI |
 | MiniMax-M2.5 | 204,800 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
 | MiniMax-M2.7 | 204,800 | 131,072 | ✗ | ✓ | ✗ | OpenAI |
@@ -168,7 +167,8 @@ reports any difference in either direction as drift, and `sync:pi:write` retires
 dropped and appends what it added.
 
 Currently unserved, and therefore absent: `claude-opus-4-1`, `ling-3.0-flash-free`,
-`north-mini-code-free`, `hy3-free`, `laguna-s-2.1-free`, `x-preview-f-free`, `subq-savant-1.4-free`.
+`north-mini-code-free`, `hy3-free`, `laguna-s-2.1-free`, `x-preview-f-free`, `subq-savant-1.4-free`, `glm-5.3-fast`,
+`kimi-k3.1-pro-fast`.
 
 > **Why the earlier list here was wrong.** Until 2026-10-21 this section named the Claude,
 > Gemini 3.1 Pro / 3.5 Flash, GPT-5.x, GLM-5/5.1, Kimi K2.5–K2.7 Code, MiniMax M2.5/M2.7 and

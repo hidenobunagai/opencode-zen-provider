@@ -1,5 +1,16 @@
 # Change Log
 
+## [0.1.99] - 2027-01-01
+
+### Added
+
+- **`crux-alpha-free` joins the catalog because Zen now serves it.** Three consecutive reads of `GET /zen/v1/models` on 2027-01-01 list it (144 ids), while Pi's `pi-ai@1.12.0` `opencode` catalog does not know it, so its metadata comes from models.dev's `opencode` provider: Crux-Alpha Free (an OpenCode stealth reasoning model, free for a limited time) takes text and images on the chat-completions route with a 1,048,576-token context, 131,072 max output and tool calling. The catalog entry, its row in `docs/models.md`, the README free-tier list and the catalog count (now 93 models) are updated.
+- **Its thinking ladder is recorded in `docs/effort-decisions.json`.** `crux-alpha-free` gets `low`, `medium`, `high`, `xhigh`, `max`: the gateway publishes `none`/`low`/`medium`/`high`/`xhigh`/`max` (`GET /zen/v1/models` and models.dev), and `none` is the switch that turns reasoning off, not a picker rung (the same decision as `hy4`). A stealth model has no vendor documentation, and the ladder is not measured: free-tier requests from the sync host are refused with `FreeUsageLimitError`.
+
+### Removed
+
+- **`glm-5.3-fast` and `kimi-k3.1-pro-fast` are retired because Zen no longer serves them.** Three consecutive reads of `GET /zen/v1/models` on 2027-01-01 (144 ids) no longer list either id, so their catalog entries, `docs/models.md` rows, decisions in `docs/effort-decisions.json` and README family mentions are removed, and both ids move to the "Currently unserved" list in `docs/models.md`. Pi's `pi-ai@1.12.0` `opencode` catalog (102 models) has no differences, and no unreleased commits ride along in this version since 0.1.98.
+
 ## [0.1.98] - 2026-12-28
 
 ### Fixed
