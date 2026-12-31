@@ -178,8 +178,7 @@
     "efforts": [],
     "source": "NVIDIA NIM docs for Nemotron 3.5 Super VL: reasoning is switched with chat_template_kwargs.enable_thinking; no reasoning_effort enum is documented. The gateway publishes only a toggle for the paid id: GET /zen/v1/models capabilities.reasoning = { supported, toggle } with no effort list on 2026-12-21, and models.dev provider opencode reasoning_options = [{ type: toggle }] on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1). The ladder published for the free id nemotron-3.5-super-vl-free (none..xhigh) is that tier's own mapping and does not carry over to this id. Pi's opencode catalog does not carry the model yet. Not probed: the paid model needs gateway credit.",
     "decided": "2026-12-21"
-  }
-,
+  },
   "crux-alpha-free": {
     "efforts": ["low", "medium", "high", "xhigh", "max"],
     "source": "OpenCode stealth model (the gateway describes it only as a 'Stealth reasoning model, free for a limited time', so there is no vendor API documentation to consult). The gateway's own published catalog (GET opencode.ai/zen/v1/models, read three times on 2026-12-31 and 2027-01-01) lists capabilities.reasoning.effort none/low/medium/high/xhigh/max on the chat-completions route, and models.dev provider opencode lists the same reasoning_options effort on the OpenAI-compatible endpoint (opencode.ai/inference/openai/v1). none is the switch that turns reasoning off, so it is not a picker rung (the same decision as hy4 and hy4-flash-free), which leaves low, medium, high, xhigh and max. Pi's opencode catalog does not carry the model yet. Not probed: free-tier requests from the sync host are refused with FreeUsageLimitError.",
