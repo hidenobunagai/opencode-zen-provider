@@ -82,3 +82,18 @@ reason = "Dev-only: domutils 3.2.2 comes from @vscode/vsce via cheerio -> cheeri
 id = "GHSA-67qx-9g9r-35qr"
 ignoreUntil = 2027-01-22
 reason = "Dev-only: domutils 3.2.2 comes from @vscode/vsce via cheerio -> cheerio-select / css-select / htmlparser2 (packaging tool, not shipped in the extension, which has no runtime dependencies); the advisory concerns getFeed() on untrusted RSS/Atom input, which the extension never calls; the fix exists only in domutils 4.1.0, outside the ^3 ranges cheerio and its adapters declare"
+
+[[IgnoredVulns]]
+id = "GHSA-ph72-6qx5-m2gq"
+ignoreUntil = 2027-01-31
+reason = "Dev-only: glob 13.0.6 comes from @vscode/vsce (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in glob 15.0.5, outside the ^13 range vsce declares"
+
+[[IgnoredVulns]]
+id = "GHSA-w4g8-mp59-hhc3"
+ignoreUntil = 2027-01-31
+reason = "Dev-only: glob 13.0.6 comes from @vscode/vsce (packaging tool, not shipped in the extension, which has no runtime dependencies); the fix exists only in glob 15.0.14, outside the ^13 range vsce declares"
+
+[[IgnoredVulns]]
+id = "GHSA-2xrw-5p2q-h55j"
+ignoreUntil = 2027-01-31
+reason = "Dev-only: js-yaml 3.15.2 (jest/istanbul tooling) and 4.3.2 (lint/tooling) are transitive dev dependencies, not shipped in the extension, which has no runtime dependencies; fixes are js-yaml 3.15.3 / 4.3.3 patch releases to be picked up via lockfile refresh before expiry"
