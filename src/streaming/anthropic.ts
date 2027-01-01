@@ -1,7 +1,7 @@
 // streaming/anthropic.ts — Anthropic-format SSE streaming for /messages endpoint
 import * as vscode from "vscode";
 import { convertMessagesToAnthropic, convertToolsToAnthropic } from "../anthropic-conversion";
-import { fetchWithRetry, resolveApiEndpoint } from "../api";
+import { fetchWithRequestTimeout, readResponseBodyWithTimeout, resolveApiEndpoint } from "../api";
 import {
   MAX_STREAM_RETRIES,
   REASONING_CONTENT_WORKAROUND_MODELS,
@@ -180,7 +180,15 @@ export async function handleAnthropicRequest(params: AnthropicRequestParams): Pr
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
 
-    const response = await fetchWithRetry(
+    // Go through fetchWithRequestTimeout, not fetchWithRetry directly:
+    // this path previously had no deadline before the stream started, so
+    // a gateway that accepted the connection and never sent headers left
+    // Copilot Chat hanging until manual cancellation — the chat
+    // completions routes have always armed REQUEST_TIMEOUT_MS here.
+    // The timer clears when the headers arrive; the per-chunk
+    // inactivity timeout in processAnthropicStreamingResponse guards
+    // the stream from that point on.
+    const response = await fetchWithRequestTimeout(
       endpoint,
       {
         method: "POST",
@@ -197,7 +205,10 @@ export async function handleAnthropicRequest(params: AnthropicRequestParams): Pr
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
+      // The error body read gets the same timeout guard as the
+      // non-streaming path (0.1.98): a gateway that sends error headers
+      // and then stalls the body must not hang this read either.
+      const errorText = await readResponseBodyWithTimeout(response, () => response.text());
       throw new Error(
         `OpenCode Zen Anthropic API error: ${response.status} ${response.statusText}\n${errorText}`,
       );

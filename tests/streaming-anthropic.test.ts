@@ -1,9 +1,16 @@
 import * as vscode from "vscode";
-import { fetchWithRetry, resolveApiEndpoint } from "../src/api";
+import {
+  fetchWithRequestTimeout,
+  readResponseBodyWithTimeout,
+  resolveApiEndpoint,
+} from "../src/api";
 import { handleAnthropicRequest, type AnthropicRequestParams } from "../src/streaming/anthropic";
 
 jest.mock("../src/api", () => ({
-  fetchWithRetry: jest.fn(),
+  fetchWithRequestTimeout: jest.fn(),
+  readResponseBodyWithTimeout: jest.fn(async (_response: unknown, read: () => Promise<unknown>) =>
+    read(),
+  ),
   resolveApiEndpoint: jest.fn(() => "https://opencode.ai/zen/v1/messages"),
 }));
 
@@ -17,7 +24,8 @@ jest.mock("vscode", () => ({
   workspace: { workspaceFolders: undefined },
 }));
 
-const fetchWithRetryMock = fetchWithRetry as unknown as jest.Mock;
+const fetchWithRetryMock = fetchWithRequestTimeout as unknown as jest.Mock;
+const readResponseBodyWithTimeoutMock = readResponseBodyWithTimeout as unknown as jest.Mock;
 const resolveApiEndpointMock = resolveApiEndpoint as unknown as jest.Mock;
 
 const READ_FILE_TOOL = {
@@ -223,6 +231,24 @@ describe("handleAnthropicRequest — transport failures", () => {
 
     await expect(handleAnthropicRequest(baseParams(progress))).rejects.toThrow(
       "500 Internal Server Error\nupstream exploded",
+    );
+    // The error body goes through the timed read, not a bare response.text().
+    expect(readResponseBodyWithTimeoutMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("surfaces the body-read timeout when an error body stalls", async () => {
+    readResponseBodyWithTimeoutMock.mockRejectedValueOnce(
+      new Error("Response body timed out after 60s"),
+    );
+    fetchWithRetryMock.mockResolvedValue({
+      ok: false,
+      status: 502,
+      statusText: "Bad Gateway",
+      text: jest.fn(() => new Promise(() => {})),
+    });
+
+    await expect(handleAnthropicRequest(baseParams(progress))).rejects.toThrow(
+      "Response body timed out after 60s",
     );
   });
 
