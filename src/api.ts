@@ -197,6 +197,41 @@ export function resolveApiEndpoint(routeKind: ZenRouteKind | undefined, modelId?
   }
 }
 
+/**
+ * Fetch with retries under a REQUEST_TIMEOUT_MS deadline for receiving
+ * the response headers.
+ *
+ * fetchWithRetry on its own has no deadline: a gateway that accepts the
+ * connection and then never responds (or trickles so slowly that no
+ * single retry attempt fails) leaves the caller waiting until manual
+ * cancellation. This wrapper combines the caller's signal with a
+ * timeout controller, exactly as createChatCompletionResponse always
+ * did for the chat-completions routes, and clears the timer as soon as
+ * fetchWithRetry returns — which is when the headers arrive. Body reads
+ * after that point carry their own guards (readResponseBodyWithTimeout
+ * for non-streaming reads, the per-chunk inactivity timeout for
+ * streams), so the timer must not stay armed while a stream is read.
+ * Exported for the Anthropic /messages path in streaming/anthropic.ts,
+ * which previously called fetchWithRetry directly with no deadline.
+ */
+export async function fetchWithRequestTimeout(
+  url: string,
+  init: RequestInit,
+  retries = 3,
+): Promise<Response> {
+  const timeoutController = new AbortController();
+  const timeoutId = setTimeout(() => timeoutController.abort(), REQUEST_TIMEOUT_MS);
+  const combinedSignal = init.signal
+    ? AbortSignal.any([init.signal, timeoutController.signal])
+    : timeoutController.signal;
+
+  try {
+    return await fetchWithRetry(url, { ...init, signal: combinedSignal }, retries);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 async function createChatCompletionResponse(
   apiKey: string,
   requestBody: ZenChatRequest,
@@ -204,27 +239,16 @@ async function createChatCompletionResponse(
   signal?: AbortSignal,
   userAgent?: string,
 ): Promise<Response> {
-  const timeoutController = new AbortController();
-  const timeoutId = setTimeout(() => timeoutController.abort(), REQUEST_TIMEOUT_MS);
-  const combinedSignal = signal
-    ? AbortSignal.any([signal, timeoutController.signal])
-    : timeoutController.signal;
-
-  try {
-    const response = await fetchWithRetry(
-      endpoint,
-      {
-        method: "POST",
-        headers: buildChatCompletionHeaders(apiKey, userAgent),
-        body: JSON.stringify(requestBody),
-        signal: combinedSignal,
-      },
-      5,
-    );
-    return response;
-  } finally {
-    clearTimeout(timeoutId);
-  }
+  return fetchWithRequestTimeout(
+    endpoint,
+    {
+      method: "POST",
+      headers: buildChatCompletionHeaders(apiKey, userAgent),
+      body: JSON.stringify(requestBody),
+      signal,
+    },
+    5,
+  );
 }
 
 /**
@@ -244,7 +268,7 @@ async function createChatCompletionResponse(
  * read nobody will ever finish, swallowing cancel failures so they
  * cannot mask the timeout error.
  */
-async function readResponseBodyWithTimeout<T>(
+export async function readResponseBodyWithTimeout<T>(
   response: Response,
   read: () => Promise<T>,
 ): Promise<T> {

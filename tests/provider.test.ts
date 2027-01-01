@@ -4,7 +4,10 @@ import { ZenChatModelProvider } from "../src/provider";
 
 jest.mock("../src/api", () => ({
   streamChatCompletion: jest.fn(),
-  fetchWithRetry: jest.fn(),
+  fetchWithRequestTimeout: jest.fn(),
+  readResponseBodyWithTimeout: jest.fn(async (_response: unknown, read: () => Promise<unknown>) =>
+    read(),
+  ),
   resolveApiEndpoint: jest.fn(() => "https://opencode.ai/zen/v1/chat/completions"),
 }));
 
@@ -411,7 +414,7 @@ describe("ZenChatModelProvider", () => {
       body: stream,
     };
 
-    (require("../src/api").fetchWithRetry as jest.Mock).mockResolvedValue(mockResponse);
+    (require("../src/api").fetchWithRequestTimeout as jest.Mock).mockResolvedValue(mockResponse);
 
     const progress = { report: jest.fn() };
     const token = {

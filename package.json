@@ -3,7 +3,7 @@
   "publisher": "HidenobuNagai",
   "displayName": "OpenCode Zen Provider for Copilot Chat",
   "description": "OpenCode Zen chat provider for VS Code Copilot Chat",
-  "version": "0.1.99",
+  "version": "0.1.100",
   "license": "MIT",
   "repository": {
     "type": "git",

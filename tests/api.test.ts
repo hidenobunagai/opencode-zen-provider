@@ -1,4 +1,10 @@
-import { fetchWithRetry, requestChatCompletion, streamChatCompletion } from "../src/api";
+import {
+  fetchWithRequestTimeout,
+  fetchWithRetry,
+  readResponseBodyWithTimeout,
+  requestChatCompletion,
+  streamChatCompletion,
+} from "../src/api";
 import { BASE_URL, REQUEST_TIMEOUT_MS } from "../src/constants";
 import { ZenStreamResponse } from "../src/types";
 
@@ -298,6 +304,90 @@ describe("fetchWithRetry", () => {
     expect(result).toEqual(response);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(cancel).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("fetchWithRequestTimeout", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("returns the response and clears its timeout timer once the headers arrive", async () => {
+    const response = { ok: true, status: 200, statusText: "OK", headers: new Headers() } as any;
+    global.fetch = jest.fn().mockResolvedValue(response);
+    jest.useFakeTimers();
+
+    try {
+      const result = await fetchWithRequestTimeout(`${BASE_URL}/messages`, { method: "POST" });
+      expect(result).toBe(response);
+      expect(jest.getTimerCount()).toBe(0);
+    } finally {
+      jest.clearAllTimers();
+      jest.useRealTimers();
+    }
+  });
+
+  it("aborts a fetch that never produces headers after REQUEST_TIMEOUT_MS", async () => {
+    const fetchMock = jest.fn(
+      (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+        }),
+    );
+    global.fetch = fetchMock as any;
+    jest.useFakeTimers();
+
+    try {
+      const outcome = fetchWithRequestTimeout(`${BASE_URL}/messages`, { method: "POST" }).then(
+        () => ({ status: "resolved" as const }),
+        (error: unknown) => ({ status: "rejected" as const, error }),
+      );
+
+      await jest.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      const result = await outcome;
+      expect(result.status).toBe("rejected");
+      if (result.status === "rejected") {
+        expect((result.error as Error).name).toBe("AbortError");
+      }
+      // An abort is not retried: fetchWithRetry rethrows AbortError at once.
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.clearAllTimers();
+      jest.useRealTimers();
+    }
+  });
+});
+
+describe("readResponseBodyWithTimeout", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it("times out a stalled body read and cancels the body", async () => {
+    const cancel = jest.fn().mockResolvedValue(undefined);
+    const response = { body: { cancel } } as any;
+    jest.useFakeTimers();
+
+    try {
+      const outcome = readResponseBodyWithTimeout(
+        response,
+        () => new Promise<string>(() => {}),
+      ).then(
+        () => ({ status: "resolved" as const }),
+        (error: unknown) => ({ status: "rejected" as const, error }),
+      );
+
+      await jest.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS);
+      const result = await outcome;
+      expect(result.status).toBe("rejected");
+      if (result.status === "rejected") {
+        expect((result.error as Error).message).toContain("Response body timed out");
+      }
+      expect(cancel).toHaveBeenCalledTimes(1);
+    } finally {
+      jest.clearAllTimers();
+      jest.useRealTimers();
+    }
   });
 });
 

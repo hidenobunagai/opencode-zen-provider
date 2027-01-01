@@ -1,5 +1,11 @@
 # Change Log
 
+## [0.1.100] - 2027-01-02
+
+### Fixed
+
+- **A stalled Anthropic /messages request no longer hangs before the stream starts, and neither does a stalled error body.** `handleAnthropicRequest` called `fetchWithRetry` directly with only the caller's cancellation signal, so a gateway that accepted the connection and never sent response headers left Copilot Chat spinning until manual cancellation — the chat-completions routes have always armed the 60-second `REQUEST_TIMEOUT_MS` deadline for this phase. That deadline now lives in a shared `fetchWithRequestTimeout` helper in `api.ts` (extracted from `createChatCompletionResponse`, which uses it unchanged), and the Anthropic path goes through it; the timer clears when the headers arrive, after which the existing per-chunk SSE inactivity timeout guards the stream. The error path also read `response.text()` with no timeout — the same gap 0.1.98 closed for the non-streaming routes — and now goes through the exported `readResponseBodyWithTimeout`, which cancels the body on timeout.
+
 ## [0.1.99] - 2027-01-01
 
 ### Added
